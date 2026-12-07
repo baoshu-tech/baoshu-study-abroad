@@ -258,3 +258,9 @@
  body.glass-theme .service-case-proof{max-height:320px}
  body.glass-theme .service-case .offer-content h3{font-size:21px}
 }
+
+body.glass-theme #page-about .journey-track { overflow-x: auto; }
+@media (min-width: 800px) {
+ body.glass-theme #page-about .journey-carousel { max-width: 880px; }
+ body.glass-theme #page-about .journey-slide { flex-basis: 78%; }
+}

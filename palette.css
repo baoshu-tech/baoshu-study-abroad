@@ -4,7 +4,8 @@ html,body.glass-theme,body.glass-theme.is-welcome{background:var(--brand-red);co
 body.glass-theme{background:radial-gradient(ellipse at 100% 0,#492D2238,transparent 50%),var(--brand-red)}
 body.glass-theme .site-header{color:var(--brand-cream);background:var(--brand-red)}
 body.glass-theme .brand{color:var(--brand-cream)}
-body.glass-theme .brand-mark{background:var(--brand-cream);color:var(--brand-red)}
+body.glass-theme .brand-mark{background:var(--brand-cream);border-radius:8px;padding:3px;box-sizing:border-box}
+.brand-mark img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
 body.glass-theme .main-nav{color:var(--brand-cream);background:#81021ff5}
 body.glass-theme .main-nav a{color:#F9F6E5ba}
 body.glass-theme .main-nav a[aria-current]{color:var(--brand-cream)}

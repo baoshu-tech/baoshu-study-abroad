@@ -21,23 +21,23 @@ body.glass-theme #page-young .young-tour-experience[data-mode="expanded"] .young
  body.glass-theme #page-young .young-tour-copy .young-tour-cities{font-size:1.125rem;gap:12px}
 }
 
-body.glass-theme #page-young .young-tour-canvas{position:absolute;z-index:0;left:0;top:0;display:block;width:100%;max-width:none;pointer-events:none;contain:strict}
-body.glass-theme #page-young .young-tour-rotor{display:none}
-body.glass-theme #page-young .young-tour-experience[data-renderer="webgl"] .young-tour-rotor{position:absolute;inset:0 auto auto 0;display:block;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
-body.glass-theme #page-young .young-tour-experience[data-renderer="webgl"] .young-tour-photo{display:block;position:static;width:1px;height:1px;padding:0;border:0;background:transparent}
-body.glass-theme #page-young .young-tour-experience[data-renderer="webgl"] .young-tour-photo img{display:none}
-body.glass-theme #page-young .young-tour-experience[data-renderer="fallback"] .young-tour-rotor{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px;transform:none}
-body.glass-theme #page-young .young-tour-experience[data-renderer="fallback"] .young-tour-photo{display:block;position:relative;width:100%;aspect-ratio:600/848;margin:0;padding:0;border:0;border-radius:5px;overflow:hidden;background:transparent;cursor:zoom-in}
-body.glass-theme #page-young .young-tour-experience[data-renderer="fallback"] .young-tour-photo img{display:block;width:100%;height:100%;object-fit:cover}
-body.glass-theme #page-young .young-tour-experience[data-renderer="fallback"] .young-tour-photo:focus-visible{outline:3px solid var(--brand-red);outline-offset:3px}
-body.glass-theme #page-young .young-tour-photos{position:relative;z-index:1;width:100%;height:385px;overflow:hidden;background:transparent;touch-action:pan-y}
-body.glass-theme #page-young .young-tour-experience[data-mode="expanded"] .young-tour-photos{grid-row:1;height:clamp(390px,112vw,560px)}
+body.glass-theme :is(#page-young,#page-study) .young-tour-canvas{position:absolute;z-index:0;left:0;top:0;display:block;width:100%;max-width:none;pointer-events:none;contain:strict}
+body.glass-theme :is(#page-young,#page-study) .young-tour-rotor{display:none}
+body.glass-theme :is(#page-young,#page-study) .young-tour-experience[data-renderer="webgl"] .young-tour-rotor{position:absolute;inset:0 auto auto 0;display:block;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+body.glass-theme :is(#page-young,#page-study) .young-tour-experience[data-renderer="webgl"] .young-tour-photo{display:block;position:static;width:1px;height:1px;padding:0;border:0;background:transparent}
+body.glass-theme :is(#page-young,#page-study) .young-tour-experience[data-renderer="webgl"] .young-tour-photo img{display:none}
+body.glass-theme :is(#page-young,#page-study) .young-tour-experience[data-renderer="fallback"] .young-tour-rotor{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px;transform:none}
+body.glass-theme :is(#page-young,#page-study) .young-tour-experience[data-renderer="fallback"] .young-tour-photo{display:block;position:relative;width:100%;aspect-ratio:600/848;margin:0;padding:0;border:0;border-radius:5px;overflow:hidden;background:transparent;cursor:zoom-in}
+body.glass-theme :is(#page-young,#page-study) .young-tour-experience[data-renderer="fallback"] .young-tour-photo img{display:block;width:100%;height:100%;object-fit:cover}
+body.glass-theme :is(#page-young,#page-study) .young-tour-experience[data-renderer="fallback"] .young-tour-photo:focus-visible{outline:3px solid var(--brand-red);outline-offset:3px}
+body.glass-theme :is(#page-young,#page-study) .young-tour-photos{position:relative;z-index:1;width:100%;height:385px;overflow:hidden;background:transparent;touch-action:pan-y}
+body.glass-theme :is(#page-young,#page-study) .young-tour-experience[data-mode="expanded"] .young-tour-photos{grid-row:1;height:clamp(390px,112vw,560px)}
 @media(min-width:700px){
- body.glass-theme #page-young .young-tour-photos{height:570px}
- body.glass-theme #page-young .young-tour-experience[data-mode="expanded"] .young-tour-photos{grid-column:1;grid-row:1/span 2;height:640px}
+ body.glass-theme :is(#page-young,#page-study) .young-tour-photos{height:570px}
+ body.glass-theme :is(#page-young,#page-study) .young-tour-experience[data-mode="expanded"] .young-tour-photos{grid-column:1;grid-row:1/span 2;height:640px}
 }
-@media(max-width:359px){body.glass-theme #page-young .young-tour-photos{height:345px}body.glass-theme #page-young .young-tour-experience[data-mode="expanded"] .young-tour-photos{height:370px}}
-body.glass-theme #page-young .young-tour-experience[data-renderer="fallback"] .young-tour-photos{overflow:auto}
+@media(max-width:359px){body.glass-theme :is(#page-young,#page-study) .young-tour-photos{height:345px}body.glass-theme :is(#page-young,#page-study) .young-tour-experience[data-mode="expanded"] .young-tour-photos{height:370px}}
+body.glass-theme :is(#page-young,#page-study) .young-tour-experience[data-renderer="fallback"] .young-tour-photos{overflow:auto}
 
 /* Reading leads the photographs; the same quiet sequence is replayed after navigation. */
 body.glass-theme #page-young .young-tour[data-intro="waiting"] .young-tour-transition>*,body.glass-theme #page-young .young-tour[data-intro="text"] .young-tour-transition>*{opacity:0}
@@ -64,3 +64,23 @@ body.glass-theme #page-young .young-tour-finger-lines{fill:none;stroke:#fff2ef;s
 body.glass-theme #page-young .young-tour-toggle:not([hidden]){animation:young-tour-toggle-appear .3s ease-out both}
 @keyframes young-tour-toggle-appear{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){body.glass-theme #page-young .young-tour-toggle:not([hidden]){animation:none}}
+
+/* The same photo ring remains interactive when the GPU surface is unavailable. */
+body.glass-theme #page-young .young-tour-experience[data-renderer="fallback"]:not([data-mode="expanded"]) .young-tour-photos {
+  perspective:1000px; overflow:hidden;
+}
+body.glass-theme #page-young .young-tour-experience[data-renderer="fallback"]:not([data-mode="expanded"]) .young-tour-rotor {
+  position:absolute; inset:0; display:block; padding:0; transform-style:preserve-3d; transform:rotateX(-7deg);
+}
+body.glass-theme #page-young .young-tour-experience[data-renderer="fallback"][data-mode="clustered"] .young-tour-rotor {
+  animation:tour-ring-turn 34s linear infinite;
+}
+body.glass-theme #page-young .young-tour-experience[data-renderer="fallback"][data-visible="false"] .young-tour-rotor {animation-play-state:paused}
+body.glass-theme #page-young .young-tour-experience[data-renderer="fallback"]:not([data-mode="expanded"]) .young-tour-photo {
+  position:absolute; top:50%; left:50%; width:clamp(60px,14vw,158px);
+  transform:translate(-50%,-50%) rotateY(var(--card-angle,0deg)) translateZ(clamp(96px,28vw,270px)) rotateY(55deg);
+}
+@keyframes tour-ring-turn {from{transform:rotateX(-7deg) rotateY(0)}to{transform:rotateX(-7deg) rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){
+  body.glass-theme #page-young .young-tour-experience[data-renderer="fallback"][data-mode="clustered"] .young-tour-rotor {animation:none}
+}
