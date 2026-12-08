@@ -10,8 +10,8 @@ body.glass-theme #page-young .young-arrival-wash{position:absolute;inset:0;z-ind
 body.glass-theme #page-young .young-arrival-content{position:relative;width:88%;margin:0 auto;padding:66px 0 84px;text-align:center;transform-origin:top left}
 body.glass-theme #page-young .young-arrival-copy{display:flex;flex-direction:column;gap:0;max-width:900px;margin:0 auto}
 body.glass-theme #page-young [data-young-copy]{border:0;border-radius:0;padding:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transform-origin:top left}
-body.glass-theme #page-young .young-arrival-title h1{font-size:1.875rem;line-height:1.55;letter-spacing:-.045em;color:var(--brand-cream);margin:0;font-weight:700;outline:none;text-wrap:balance}
-body.glass-theme #page-young .young-arrival-title h1>span{display:block}
+body.glass-theme :is(#page-young .young-arrival-title,#page-career .career-opening) h1{font-size:1.875rem;line-height:1.55;letter-spacing:-.045em;color:var(--brand-cream);margin:0;font-weight:700;outline:none;text-wrap:balance}
+body.glass-theme :is(#page-young .young-arrival-title,#page-career .career-opening) h1>span{display:block}
 body.glass-theme #page-young .young-arrival-subtitle{margin-top:25px}
 body.glass-theme #page-young .young-arrival-subtitle p{font-size:1.0625rem;font-weight:650;line-height:1.85;color:var(--brand-cream);text-wrap:balance}
 body.glass-theme #page-young .young-arrival-promise{margin:16px auto 0;max-width:36em}
@@ -27,7 +27,7 @@ body.glass-theme #page-young .young-arrival[data-young-phase="intro"] .young-arr
 body.glass-theme #page-young .young-arrival[data-young-phase="intro"] .young-arrival-wash::after{opacity:0}
 body.glass-theme.young-opening-transition{overflow:hidden}
 body.glass-theme.young-opening-transition #page-young .young-arrival-wash::before,body.glass-theme.young-opening-transition #page-young .young-arrival-wash::after{transition:opacity 920ms cubic-bezier(.22,1,.36,1)}
-body.glass-theme #page-young .young-arrival[data-young-phase="intro"] h1{font-size:2rem}
+body.glass-theme :is(#page-young .young-arrival[data-young-phase="intro"],#page-career .career-opening) h1{font-size:2rem}
 body.glass-theme #page-young .young-arrival[data-young-phase="settled"] .young-arrival-content{padding-bottom:122px}
 
 /* A single selected panel replaces the previous long page. */
@@ -51,10 +51,10 @@ body.glass-theme #page-young .young-panel-lead>p+p{font-size:1rem;line-height:1.
 }
 @media(min-width:700px){
  body.glass-theme #page-young .young-arrival-content{padding:78px 0 88px}
- body.glass-theme #page-young .young-arrival-title h1{font-size:2.6rem;line-height:1.5}
- body.glass-theme #page-young .young-arrival-title h1>span{display:inline}
- body.glass-theme #page-young .young-arrival-title h1>span:first-child{display:block}
- body.glass-theme #page-young .young-arrival[data-young-phase="intro"] h1{font-size:2.9rem}
+ body.glass-theme :is(#page-young .young-arrival-title,#page-career .career-opening) h1{font-size:2.6rem;line-height:1.5}
+ body.glass-theme :is(#page-young .young-arrival-title,#page-career .career-opening) h1>span{display:inline}
+ body.glass-theme :is(#page-young .young-arrival-title,#page-career .career-opening) h1>span:first-child{display:block}
+ body.glass-theme :is(#page-young .young-arrival[data-young-phase="intro"],#page-career .career-opening) h1{font-size:2.9rem}
  body.glass-theme #page-young .young-arrival-subtitle{margin-top:30px}
  body.glass-theme #page-young .young-arrival-subtitle p{font-size:1.25rem}
  body.glass-theme #page-young .young-arrival-promise p{font-size:1.0625rem}
@@ -68,12 +68,12 @@ body.glass-theme #page-young .young-panel-lead>p+p{font-size:1rem;line-height:1.
 }
 @media(min-width:1100px){
  body.glass-theme #page-young .young-arrival-content{padding:88px 0 96px}
- body.glass-theme #page-young .young-arrival-title h1{font-size:3rem}
- body.glass-theme #page-young .young-arrival[data-young-phase="intro"] h1{font-size:3.25rem}
+ body.glass-theme :is(#page-young .young-arrival-title,#page-career .career-opening) h1{font-size:3rem}
+ body.glass-theme :is(#page-young .young-arrival[data-young-phase="intro"],#page-career .career-opening) h1{font-size:3.25rem}
 }
 @media(max-width:359px){
- body.glass-theme #page-young .young-arrival-title h1{font-size:1.625rem}
- body.glass-theme #page-young .young-arrival[data-young-phase="intro"] h1{font-size:1.75rem}
+ body.glass-theme :is(#page-young .young-arrival-title,#page-career .career-opening) h1{font-size:1.625rem}
+ body.glass-theme :is(#page-young .young-arrival[data-young-phase="intro"],#page-career .career-opening) h1{font-size:1.75rem}
  body.glass-theme #page-young>.young-index{gap:5px;padding-left:9px;padding-right:9px}
 }
 

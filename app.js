@@ -1,12 +1,60 @@
 const $=s=>document.querySelector(s);
-const routes={welcome:'欢迎',about:'认识暴叔',young:'低龄规划',study:'留学升学规划',pathways:'升学规划',stories:'过往案例',team:'团队与服务'};
+const routes={welcome:'欢迎',about:'认识暴叔',young:'低龄规划',study:'留学规划',pathways:'马大预科','pathways-my':'中马班','pathways-sim':'中新班',career:'就业规划',stories:'往期反馈'};
+const careerOpening=$('#career-opening');
+const careerContent=$('#career-content');
+const careerReveals=careerContent.querySelectorAll('[data-career-reveal]');
+let careerObserver;
 function route(){
- const requested=location.hash.slice(1)||'welcome';const key=requested==='svip'?'young':requested;const active=routes[key]?key:'welcome';
- document.querySelectorAll('[data-page]').forEach(p=>{p.hidden=p.dataset.page!==active;p.classList.toggle('is-active',!p.hidden)});
- document.querySelectorAll('[data-route]').forEach(a=>{if(a.dataset.route===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.body.classList.toggle('is-welcome',active==='welcome');document.body.classList.toggle('is-young-page',active==='young');document.title='暴叔讲留学｜'+routes[active];window.scrollTo({top:0,behavior:'instant'});
+ const requested=location.hash.slice(1)||'welcome';
+ const key=requested==='svip'?'young':requested;
+ const active=Object.hasOwn(routes,key)?key:'welcome';
+ const inPathways=active==='pathways'||active==='pathways-sim'||active==='pathways-my';
+ const activePage=inPathways?'pathways':active;
+ const inPlanning=activePage==='study'||inPathways;
+ document.querySelectorAll('[data-pathway-panel]').forEach(panel=>{panel.hidden=panel.dataset.pathwayPanel!==active;});
+ document.querySelector('#planning-section').hidden=!inPlanning;
+ document.querySelectorAll('[data-page]').forEach(page=>{
+  page.hidden=page.dataset.page!==activePage;
+  page.classList.toggle('is-active',!page.hidden);
+ });
+ const mainRoute=inPlanning?'study':active;
+ careerObserver?.disconnect();
+ if(active==='career'){
+  careerOpening.hidden=false;
+  careerContent.hidden=true;
+ }
+ document.querySelectorAll('[data-route]').forEach(link=>{
+  if(link.dataset.route===mainRoute)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ document.querySelectorAll('[data-planning-route]').forEach(link=>{
+  if(link.dataset.planningRoute===active)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ document.body.classList.toggle('is-welcome',active==='welcome');
+ document.body.classList.toggle('is-young-page',active==='young');
+ document.title='暴叔讲留学｜'+routes[active];
+ window.scrollTo({top:0,behavior:'instant'});
 }
 window.addEventListener('hashchange',route);route();
+$('#career-enter').addEventListener('click',()=>{
+ careerReveals.forEach(element=>element.classList.remove('career-revealed'));
+ careerOpening.hidden=true;
+ careerContent.hidden=false;
+ $('#career-resources-title').focus({preventScroll:true});
+ window.scrollTo({top:0,behavior:'instant'});
+ careerReveals.forEach(element=>careerObserver?.observe(element));
+});
+if('IntersectionObserver' in window){
+ careerContent.classList.add('career-motion');
+ careerObserver=new IntersectionObserver(entries=>{
+  entries.forEach(({isIntersecting,target})=>{
+   if(!isIntersecting||careerContent.hidden||careerContent.closest('[data-page]').hidden)return;
+   target.classList.add('career-revealed');
+   careerObserver.unobserve(target);
+  });
+ },{threshold:.15});
+}
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)window.scrollTo({top:0,behavior:'smooth'})}));
 $('#back-top')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 const offers=[{"region":"hk","short":"HKU","school":"香港大学","name":"董同学","background":"均分 84.4 · 雅思 6.5","program":"佛学硕士","image":"assets/study-service/case-01.jpg"},{"region":"hk","short":"HKUST","school":"香港科技大学","name":"刘同学","background":"GRE 330 · 雅思 6.5","program":"信息系统管理理学硕士","image":"assets/study-service/case-02.jpg"},{"region":"hk","short":"CUHK","school":"香港中文大学","name":"王同学","background":"均分 85.6 · 雅思 7","program":"可持续旅游理学硕士","image":"assets/study-service/case-03.jpg"},{"region":"hk","short":"NTU","school":"南洋理工大学","name":"寇同学","background":"GPA 3.6 · 雅思 7","program":"会计学理学硕士","image":"assets/study-service/case-04.jpg"},{"region":"hk","short":"NUS","school":"新加坡国立大学","name":"李同学","background":"GPA 3.51 · 雅思 7","program":"战略分析与创新理学硕士","image":"assets/study-service/case-05.jpg"},{"region":"us","short":"JHU","school":"约翰霍普金斯大学","name":"应同学","background":"均分 90 · 雅思 7","program":"市场营销理学硕士","image":"assets/study-service/case-06.jpg"},{"region":"us","short":"NEU","school":"东北大学","name":"张同学","background":"GPA 2.52 · 摩根士丹利（中国）实习","program":"分析学专业硕士","image":"assets/study-service/case-07.jpg"},{"region":"us","short":"CU","school":"哥伦比亚大学","name":"严同学","background":"GPA 3.8 · 雅思 8","program":"心理咨询教育学硕士","image":"assets/study-service/case-08.jpg"},{"region":"us","short":"NYU","school":"纽约大学","name":"宋同学","background":"GPA 3.74 · 托福 106","program":"全球体育理学硕士","image":"assets/study-service/case-09.jpg"},{"region":"us","short":"NYU","school":"纽约大学","name":"","background":"","program":"人力资源管理理学硕士","image":"assets/study-service/case-10.jpg"},{"region":"us","short":"BU","school":"波士顿大学","name":"","background":"","program":"应用商业分析理学硕士","image":"assets/study-service/case-11.jpg"},{"region":"uk","short":"UCL","school":"伦敦大学学院","name":"崔同学","background":"均分 60.5 · GRE 339","program":"教育与技术文学硕士","image":"assets/study-service/case-12.jpg"},{"region":"uk","short":"ICL","school":"帝国理工学院","name":"朱同学","background":"均分 60 · 雅思 6","program":"管理学理学硕士","image":"assets/study-service/case-13.jpg"},{"region":"uk","short":"UCL","school":"伦敦大学学院","name":"李同学","background":"GPA 3.5 · 雅思 7","program":"建设经济与管理理学硕士","image":"assets/study-service/case-14.jpg"},{"region":"uk","short":"ICL","school":"帝国理工学院","name":"","background":"","program":"数学本科","image":"assets/study-service/case-15.jpg"},{"region":"uk","short":"UCL","school":"伦敦大学学院","name":"","background":"","program":"本科录取","image":"assets/study-service/case-16.jpg"}];
@@ -34,6 +82,8 @@ document.querySelectorAll('[data-case-list]').forEach(list=>{
    </div>
   </article>`;
  }).join('');
+});
+function initCaseAccordion(list){
  const cards=[...list.querySelectorAll('.service-case')];
  let expanded;
  function expand(card){
@@ -57,7 +107,8 @@ document.querySelectorAll('[data-case-list]').forEach(list=>{
   if(card)expand(card);
  });
  expand(cards[0]);
-});
+}
+document.querySelectorAll('[data-case-list]').forEach(initCaseAccordion);
 function renderOffers(key){
  document.querySelectorAll('[data-region]').forEach(tab=>{
   const selected=tab.dataset.region===key;
@@ -71,13 +122,8 @@ function renderOffers(key){
 
 renderOffers('hk');document.querySelectorAll('[data-region]').forEach((b,i,buttons)=>{b.onclick=()=>renderOffers(b.dataset.region);b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[n].focus();renderOffers(buttons[n].dataset.region)}}});
 
-function filterFeedback(key){let count=0;document.querySelectorAll('[data-feedback]').forEach(q=>{q.hidden=key!=='all'&&q.dataset.feedback!==key;if(!q.hidden)count++});document.querySelectorAll('[data-feedback-filter]').forEach(b=>{const active=b.dataset.feedbackFilter===key;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});$('#feedback-count').textContent=count+' 条真实反馈';}
-filterFeedback('all');document.querySelectorAll('[data-feedback-filter]').forEach(b=>b.onclick=()=>filterFeedback(b.dataset.feedbackFilter));
-const teacherCards=[...document.querySelectorAll('.full-teacher,.extra-teachers article')];
-function filterTeachers(){const query=$('#teacher-search').value.trim().toLowerCase();let count=0;teacherCards.forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(query);if(!card.hidden)count++});$('#teacher-count').textContent=count+' 位老师';$('#teacher-empty').hidden=count!==0;}
-$('#teacher-search').addEventListener('input',filterTeachers);filterTeachers();
 
-// The welcome page is the only opening screen; entering reveals the existing six sections.
+// The welcome screen opens the main navigation.
 const welcomeScene=document.querySelector('#page-welcome');
 const counters=[...welcomeScene.querySelectorAll('[data-counter]')];
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -113,7 +159,7 @@ const photoZoom=document.querySelector('#photo-zoom');
 let photoPages=[],photoPageIndex=0;
 function resetPhotoZoom(){photoDialog.classList.remove('is-zoomed');photoZoom.textContent='放大阅读';photoZoom.setAttribute('aria-pressed','false');photoViewport.scrollTo(0,0);}
 function showPhoto(button){
- const clickToClose=button.matches('.folder-page,.offer-wall-tile');
+ const clickToClose=button.matches('.folder-page,.offer-wall-tile,.planning-photo,.academy-campus-photo');
  photoDialog.classList.toggle('report-preview',clickToClose);
  photoClose.hidden=clickToClose;
  photoFull.src=button.dataset.photo;photoFull.alt=button.dataset.caption;
@@ -138,6 +184,46 @@ document.addEventListener('click',event=>{
  const button=event.target.closest?.('[data-photo]');if(!button)return;
  photoPages=button.dataset.reportGroup?[...document.querySelectorAll('[data-report-group]')].filter(p=>p.dataset.reportGroup===button.dataset.reportGroup):[button];
  photoPageIndex=photoPages.indexOf(button);showPhoto(button);
+});
+// Touch and trackpad scrolling stay native; a mouse can also drag the photo strip.
+document.querySelectorAll('.planning-photo-track').forEach(track=>{
+ const photos=[...track.querySelectorAll('.planning-photo')];
+ let drag=null,suppressClick=false,central=null;
+ function markCenter(){
+  if(!track.clientWidth)return;
+  const mid=track.scrollLeft+track.clientWidth/2;
+  let closest=null,distance=Infinity;
+  photos.forEach(photo=>{
+   const delta=Math.abs(photo.offsetLeft+photo.offsetWidth/2-mid);
+   if(delta<distance){closest=photo;distance=delta;}
+  });
+  if(central===closest)return;
+  central?.classList.remove('is-central');
+  central=closest;
+  central?.classList.add('is-central');
+ }
+ track.addEventListener('scroll',markCenter,{passive:true});
+ if('ResizeObserver' in window)new ResizeObserver(markCenter).observe(track);
+ markCenter();
+ track.addEventListener('pointerdown',event=>{
+  suppressClick=false;
+  if(event.pointerType==='mouse'&&event.button===0){
+   drag={id:event.pointerId,x:event.clientX,left:track.scrollLeft};
+  }
+ });
+ track.addEventListener('pointermove',event=>{
+  if(!drag||drag.id!==event.pointerId)return;
+  const dx=event.clientX-drag.x;
+  if(!suppressClick&&Math.abs(dx)<6)return;
+  if(!suppressClick){suppressClick=true;track.setPointerCapture(event.pointerId);}
+  track.scrollLeft=drag.left-dx;
+ });
+ function release(event){if(drag?.id===event.pointerId)drag=null;}
+ window.addEventListener('pointerup',release);
+ window.addEventListener('pointercancel',release);
+ track.addEventListener('click',event=>{
+  if(suppressClick&&event.detail){event.stopPropagation();event.preventDefault();}
+ },true);
 });
 const reportFolders=document.querySelectorAll('.report-folder');
 reportFolders.forEach(folder=>folder.addEventListener('click',()=>{
@@ -433,8 +519,24 @@ function sizeStudyOpening(){
  if(studyScene.dataset.studyPhase!=='opening')return;
  const top=admissionStage.getBoundingClientRect().top+window.scrollY;
  const navHeight=window.matchMedia('(max-width:699px)').matches?document.querySelector('.main-nav').offsetHeight:0;
- admissionStage.style.setProperty('--study-opening-height',Math.max(1,window.innerHeight-top-navHeight)+'px');
+ const dockHeight=document.querySelector('.planning-dock').offsetHeight;
+ admissionStage.style.setProperty('--study-opening-height',Math.max(1,window.innerHeight-top-navHeight-dockHeight)+'px');
 }
+const planningDock=document.querySelector('.planning-dock');
+const mainNavigation=document.querySelector('.main-nav');
+function sizePlanningDock(){
+ const planning=planningDock.closest('.planning-section');
+ planning.style.setProperty('--main-nav-height',mainNavigation.offsetHeight+'px');
+ planning.style.setProperty('--planning-dock-height',planningDock.offsetHeight+'px');
+ sizeStudyOpening();
+}
+if('ResizeObserver' in window){
+ const planningObserver=new ResizeObserver(sizePlanningDock);
+ planningObserver.observe(mainNavigation);
+ planningObserver.observe(planningDock);
+}
+window.addEventListener('resize',sizePlanningDock,{passive:true});
+sizePlanningDock();
 function finishAdmissions(){
  cancelAnimationFrame(admissionFrame);
  admissionRates.forEach(rate=>rate.classList.add('is-visible'));
@@ -442,7 +544,13 @@ function finishAdmissions(){
 }
 function enterStudy(){
  titleEntrance?.cancel();teamEntrance?.cancel();cancelAnimationFrame(admissionFrame);
- if(studyScene.hidden){delete studyScene.dataset.studyPhase;studyEnter.hidden=true;return;}
+ if(studyScene.hidden){
+  const switchingToPathways=!document.querySelector('#page-pathways').hidden;
+  if(!switchingToPathways||studyScene.dataset.studyPhase!=='settled')delete studyScene.dataset.studyPhase;
+  studyEnter.hidden=true;
+  return;
+ }
+ if(studyScene.dataset.studyPhase==='settled')return;
  window.scrollTo({top:0,behavior:'instant'});
  studyScene.dataset.studyPhase='opening';studyEnter.hidden=false;sizeStudyOpening();
  growthObserver?.unobserve(growthMenu);
@@ -484,7 +592,6 @@ studyEnter.addEventListener('keydown',event=>{if(event.key==='Escape')settleStud
 window.addEventListener('resize',sizeStudyOpening,{passive:true});
 window.addEventListener('pageshow',event=>{if(event.persisted&&!studyScene.hidden)enterStudy();});
 window.addEventListener('hashchange',enterStudy);
-document.querySelector('[data-route="study"]').addEventListener('click',()=>{if(location.hash==='#study')enterStudy();});
 reduceMotion.addEventListener('change',()=>{
  if(reduceMotion.matches){titleEntrance?.cancel();teamEntrance?.cancel();finishAdmissions();studyScene.querySelectorAll('[data-growth-system],[data-study-reveal]').forEach(n=>n.classList.add('is-revealed'));}
 });
@@ -1155,3 +1262,246 @@ if('IntersectionObserver' in window&&!reduceMotion.matches){
  youngEntranceScene.querySelectorAll('[data-young-reveal]').forEach(element=>youngRightsObserver.observe(element));
 }else{youngEntranceScene.querySelectorAll('[data-young-reveal]').forEach(element=>element.classList.add('is-revealed'));}
 enterYoungOpening();
+
+// The programme galleries scroll continuously, while the pathways retain the original timing.
+document.querySelectorAll('.academy-programme').forEach(programme=>{
+ const carousel=programme.querySelector('[data-campus-carousel]');
+ const items=JSON.parse(carousel.dataset.items);
+ const track=carousel.querySelector('.campus-track');
+ const slides=[...track.children];
+ const caption=carousel.querySelector('.carousel-caption');
+ let position=1,index=-1,visible=false;
+ let slideFrame=0,previousTime=0,manualMove=null,firstVisible=-1,lastVisible=-1;
+ const count=items.length;
+ const wrap=i=>((i%count)+count)%count;
+
+ function renderSlide(nextPosition){
+  position=1+wrap(nextPosition-1);
+  track.style.transform='translate3d('+(-100*position)+'%,0,0)';
+  const first=Math.floor(position),last=Math.ceil(position);
+  if(first!==firstVisible||last!==lastVisible){
+   firstVisible=first;lastVisible=last;
+   slides.forEach((slide,i)=>{
+    const onscreen=i>=first&&i<=last;
+    slide.inert=!onscreen;
+    if(onscreen)slide.removeAttribute('aria-hidden');
+    else slide.setAttribute('aria-hidden','true');
+    if(i<first-1||i>last+1)return;
+    loadCarouselImage(i);
+   });
+   // Decode the matching originals before the loop crosses either duplicate.
+   if(first===count)loadCarouselImage(1);
+   if(first===1)loadCarouselImage(count);
+  }
+  const next=wrap(Math.round(position)-1);
+  if(next===index)return;
+  index=next;
+  carousel.dataset.currentSlide=String(index+1).padStart(2,'0');
+  caption.querySelector('b').textContent=carousel.dataset.currentSlide+' / '+String(count).padStart(2,'0');
+  caption.querySelector('span').textContent=items[index].label;
+ }
+ function loadCarouselImage(i){
+  const img=slides[i].querySelector('img');
+  if(img.hasAttribute('src'))return;
+  img.loading='eager';
+  img.src='assets/pathways/academy/'+items[wrap(i-1)].key+'-thumb.webp';
+ }
+ function scheduleCarousel(){
+  if(!slideFrame&&visible&&!programme.hidden&&!document.hidden&&!photoDialog.open&&(manualMove||!reduceMotion.matches)){
+   slideFrame=requestAnimationFrame(advanceCarousel);
+  }
+ }
+ function stopCarousel(){
+  cancelAnimationFrame(slideFrame);
+  slideFrame=0;
+  previousTime=0;
+ }
+ function advanceCarousel(now){
+  slideFrame=0;
+  if(!visible||programme.hidden||document.hidden||photoDialog.open){previousTime=0;return;}
+  const dt=previousTime?Math.min(now-previousTime,50):0;
+  previousTime=now;
+  if(manualMove){
+   manualMove.elapsed+=dt;
+   const t=Math.min(1,manualMove.elapsed/850);
+   const eased=1-Math.pow(1-t,3);
+   renderSlide(manualMove.from+(manualMove.to-manualMove.from)*eased);
+   if(t===1)manualMove=null;
+  }else if(!reduceMotion.matches){
+   renderSlide(position+dt/5200);
+  }
+  scheduleCarousel();
+ }
+ function goToSlide(target){
+  if(reduceMotion.matches){manualMove=null;renderSlide(target);return;}
+  manualMove={from:position,to:target,elapsed:0};
+  scheduleCarousel();
+ }
+ function move(direction){
+  const basis=manualMove?manualMove.to:Math.round(position);
+  goToSlide(position+wrap(basis+direction-position+count/2)-count/2);
+ }
+ carousel.addEventListener('keydown',event=>{
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+  event.preventDefault();
+  move(event.key==='ArrowRight'?1:-1);
+ });
+ let touch=null,swipeAt=0;
+ track.addEventListener('touchstart',event=>{
+  const point=event.touches[0];
+  touch=[point.clientX,point.clientY];
+ },{passive:true});
+ track.addEventListener('touchend',event=>{
+  if(!touch)return;
+  const point=event.changedTouches[0],dx=point.clientX-touch[0],dy=point.clientY-touch[1];
+  touch=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){
+   swipeAt=performance.now();
+   move(dx<0?1:-1);
+  }
+ },{passive:true});
+ track.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+ track.addEventListener('click',event=>{
+  if(swipeAt&&performance.now()-swipeAt<400){event.preventDefault();event.stopPropagation();}
+ },true);
+ document.addEventListener('visibilitychange',()=>{stopCarousel();scheduleCarousel();});
+ photoDialog.addEventListener('close',scheduleCarousel);
+ reduceMotion.addEventListener('change',()=>{
+  if(reduceMotion.matches){manualMove=null;stopCarousel();renderSlide(Math.round(position));}
+  scheduleCarousel();
+ });
+ renderSlide(1);
+ const carouselObserver=new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;
+  if(visible)scheduleCarousel();else stopCarousel();
+ },{threshold:.15});
+ carouselObserver.observe(carousel);
+
+ const map=programme.querySelector('.curve-map');
+ const view=map.closest('.path-view');
+ const nodes=[...map.querySelectorAll('[data-curve-step]')];
+ const line=map.querySelector('.curve-progress');
+ const marker=map.querySelector('.curve-marker');
+ const total=line.getTotalLength();
+ const stops=[0];
+ map.querySelectorAll('[data-curve-guide]').forEach(guide=>stops.push(stops.at(-1)+guide.getTotalLength()));
+ const last=nodes.length-1,ratio=total/stops[last];
+ stops.forEach((distance,i)=>{stops[i]=distance*ratio;});
+ const detail=view.querySelector('.curve-detail');
+ let step=0,elapsed=0,lastTime=null,frame=0,mapVisible=false;
+
+ function showStep(i){
+  step=i;
+  const number=String(i+1).padStart(2,'0');
+  map.dataset.currentStep=number;
+  nodes.forEach((node,j)=>{
+   node.classList.toggle('active',j===i);
+   node.classList.toggle('reached',j<=i);
+   node.setAttribute('aria-pressed',String(j===i));
+  });
+  detail.querySelector('.curve-counter').textContent=number;
+  detail.querySelector('h3').textContent=nodes[i].querySelector('strong').textContent;
+  detail.querySelector('p').textContent=nodes[i].dataset.detail;
+ }
+ function draw(progress){
+  const distance=step===last?total:stops[step]+(stops[step+1]-stops[step])*progress;
+  line.style.visibility=distance>.01?'visible':'hidden';
+  line.style.strokeDasharray=distance+' '+(total+1);
+  const point=line.getPointAtLength(distance);
+  marker.setAttribute('cx',point.x);
+  marker.setAttribute('cy',point.y);
+ }
+ function scheduleMap(){
+  if(!frame&&mapVisible&&!view.hidden&&!programme.hidden&&!reduceMotion.matches&&!document.hidden){
+   frame=requestAnimationFrame(tick);
+  }
+ }
+ function tick(time){
+  frame=0;
+  if(lastTime!==null)elapsed+=Math.min(time-lastTime,100);
+  lastTime=time;
+  if(elapsed>=(step===last?2400:3500)){showStep((step+1)%nodes.length);elapsed=0;}
+  draw(step===last?1:Math.max(0,Math.min(1,(elapsed-900)/2600)));
+  scheduleMap();
+ }
+ function stopMap(){cancelAnimationFrame(frame);frame=0;lastTime=null;}
+ function startStep(i){stopMap();elapsed=0;showStep(i);draw(0);scheduleMap();}
+ nodes.forEach((node,i)=>node.addEventListener('click',()=>startStep(i)));
+ startStep(0);
+ const pathObserver=new IntersectionObserver(([entry])=>{
+  mapVisible=entry.isIntersecting;
+  if(mapVisible)scheduleMap();else stopMap();
+ },{threshold:.12});
+ pathObserver.observe(map);
+ document.addEventListener('visibilitychange',()=>{stopMap();scheduleMap();});
+ reduceMotion.addEventListener('change',()=>{stopMap();scheduleMap();});
+
+ const comparison=programme.querySelector('.path-comparison,.my-comparison');
+ const comparisonClass=comparison.classList.contains('my-comparison')?'my-comparison-running':'comparison-running';
+ function replay(){
+  comparison.classList.remove(comparisonClass);
+  void comparison.offsetWidth;
+  comparison.classList.add(comparisonClass);
+ }
+ comparison.querySelector('[data-replay-comparison],[data-replay-my]').addEventListener('click',replay);
+ const comparisonObserver=new IntersectionObserver(([entry],observer)=>{
+  if(entry.isIntersecting){replay();observer.disconnect();}
+ },{threshold:.25});
+ comparisonObserver.observe(comparison);
+
+ const tabs=[...programme.querySelectorAll('[data-path-tab]')];
+ function selectTab(button){
+  tabs.forEach(tab=>{
+   const active=tab===button;
+   tab.setAttribute('aria-selected',String(active));
+   tab.tabIndex=active?0:-1;
+   document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;
+  });
+  if(button.dataset.pathTab==='steps')startStep(0);
+  else {stopMap();replay();}
+ }
+ tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>selectTab(tab));
+  tab.addEventListener('keydown',event=>{
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+   event.preventDefault();
+   const next=tabs[event.key==='Home'?0:event.key==='End'?tabs.length-1:1-i];
+   selectTab(next);
+   next.focus();
+  });
+ });
+
+ // Keep the original headline frames and staggered page turns.
+ const titleFrames=[
+  [{opacity:0},{opacity:1}],
+  [{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],
+  [{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'translateX(0)'}],
+  [{opacity:0,filter:'blur(3px)',transform:'translateY(5px)'},{opacity:1,filter:'blur(0)',transform:'translateY(0)'}]
+ ];
+ const turnFrames=[
+  {opacity:0,transform:'perspective(1200px) rotateX(-18deg) translateY(15px)',transformOrigin:'50% 0%'},
+  {opacity:1,transform:'perspective(1200px) rotateX(0deg) translateY(0)',transformOrigin:'50% 0%'}
+ ];
+ const revealTargets=new Map();
+ revealTargets.set(programme.querySelector('.malaya-subtitle'),{frames:titleFrames[0],delay:70,duration:700});
+ programme.querySelectorAll('.academy-section > h2,.comparison-head h2,.curve-heading h2,.my-compare-heading h2').forEach((heading,i)=>{
+  revealTargets.set(heading,{frames:titleFrames[i%titleFrames.length],delay:60,duration:700});
+ });
+ programme.querySelectorAll('.academy-facts:not(.academy-partners) article').forEach((card,i)=>{
+  revealTargets.set(card,{frames:turnFrames,delay:380+i*140,duration:850});
+ });
+ if(comparison.classList.contains('path-comparison')){
+  revealTargets.set(comparison,{frames:turnFrames,delay:90,duration:850});
+ }
+ const revealObserver=new IntersectionObserver((entries,observer)=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   const element=entry.target;
+   observer.unobserve(element);
+   if(reduceMotion.matches)continue;
+   const {frames,delay,duration}=revealTargets.get(element);
+   element.animate?.(frames,{duration,delay,easing:'cubic-bezier(.2,.65,.3,1)',fill:'backwards'});
+  }
+ },{threshold:.08});
+ revealTargets.forEach((_,element)=>revealObserver.observe(element));
+});
