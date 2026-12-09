@@ -5,7 +5,7 @@
  body.glass-theme:not(.is-welcome) .site-header{position:fixed;top:0;left:var(--desktop-gutter);right:auto;z-index:80;width:230px;max-width:none;height:76px;padding:0;margin:0;display:flex;align-items:center;background:transparent}
  body.glass-theme:not(.is-welcome) .brand{font-size:21px;gap:11px;white-space:nowrap}
  body.glass-theme:not(.is-welcome) .brand-mark{width:37px;height:39px;font-size:28px;flex:none}
- body.glass-theme:not(.is-welcome) .main-nav{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:flex-end;gap:clamp(16px,2vw,30px);height:76px;padding:0 var(--desktop-gutter) 0 calc(var(--desktop-gutter) + 250px);background:var(--brand-red);box-shadow:0 1px 0 #F9F6E519}
+ body.glass-theme:not(.is-welcome) .main-nav{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:flex-end;gap:clamp(16px,2vw,30px);height:76px;padding:0 var(--desktop-gutter) 0 calc(var(--desktop-gutter) + 175px);box-shadow:0 1px 0 #F9F6E519}
  body.glass-theme:not(.is-welcome) .main-nav a{flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1.4;min-height:56px;padding:0 3px;white-space:nowrap}
  body.glass-theme .main-nav a[aria-current]::after{bottom:8px;width:24px;left:calc(50% - 12px)}
  body.glass-theme .page:not(.welcome-screen)>:is(.section,.page-intro){padding:72px var(--desktop-gutter)!important;scroll-margin-top:76px}
@@ -197,7 +197,7 @@
  html{scroll-padding-top:90px}
  body.glass-theme:not(.is-welcome) .site-header{position:fixed;top:0;left:24px;z-index:80;width:160px;max-width:none;height:68px;margin:0;padding:0;background:transparent;display:flex;align-items:center}
  body.glass-theme:not(.is-welcome) .brand{font-size:17px;gap:9px;white-space:nowrap}
- body.glass-theme:not(.is-welcome) .main-nav{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:flex-end;gap:12px;height:68px;padding:0 24px 0 195px;background:var(--brand-red)}
+ body.glass-theme:not(.is-welcome) .main-nav{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:flex-end;gap:12px;height:68px;padding:0 24px 0 195px;}
  body.glass-theme:not(.is-welcome) .main-nav a{flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1.4;padding:0;min-height:48px;white-space:nowrap}
  body.glass-theme .page:not(.welcome-screen)>:is(.section,.page-intro){padding:44px 32px!important;scroll-margin-top:68px}
  body.glass-theme .page:not(.welcome-screen)>.page-intro{padding-top:36px!important;padding-bottom:24px!important}

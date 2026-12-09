@@ -147,7 +147,7 @@ body.glass-theme #page-career .career-opening h1 > span:last-child {display:bloc
 #page-career .career-card p strong {color:var(--career-wine);font-weight:750}
 #page-career .career-card p.career-partner-note {margin-top:-4px;font-size:13px}
 #page-career .career-partners .career-card {
-  background:var(--brand-red);
+  background:var(--brand-red-gradient);
   border-color:var(--brand-red);
 }
 #page-career .career-partners .career-card h2 {color:#fff6e5}
@@ -169,20 +169,6 @@ body.glass-theme #page-career .career-opening h1 > span:last-child {display:bloc
   line-height:1.65;
 }
 .career-numbered-list {display:grid;gap:clamp(12px,2vw,22px);margin:0;padding:0;list-style:none}
-.career-step summary {cursor:pointer;list-style:none}
-.career-step summary::-webkit-details-marker {display:none}
-.career-step summary::after {
-  content:"+";
-  display:grid;
-  place-items:center;
-  height:27px;
-  width:27px;
-  border-radius:50%;
-  border:1px solid #ffcfbd3d;
-  background:#ffdfcf18;
-}
-.career-step[open] summary::after {content:"−"}
-.career-step summary:focus-visible {outline:2px solid #fff5e8;outline-offset:-4px;border-radius:17px}
 .career-numbered-card {
   --career-card-padding:clamp(16px,3vw,34px);
   border-color:#f3c9b74f;
@@ -203,7 +189,6 @@ body.glass-theme #page-career .career-opening h1 > span:last-child {display:bloc
   gap:clamp(12px,2.2vw,28px);
   padding:calc(var(--career-card-padding) + 10px) var(--career-card-padding) var(--career-card-padding);
 }
-.career-step .career-numbered-row {grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr) auto}
 .career-card-number {
   position:absolute;
   inset:clamp(6px,1.9vw,23px) auto auto var(--career-card-padding);
@@ -276,10 +261,7 @@ body.glass-theme #page-career .career-opening h1 > span:last-child {display:bloc
   .career-opening::after {background:radial-gradient(ellipse at center,#200d16c7,#200d1670 65%,#200d1640),linear-gradient(0deg,#240b16a3,transparent 28%)}
   .career-banner-resources,.career-banner-package {background-size:auto,cover,auto}
   .career-partner-featured,.career-partner-briefs,.career-numbered-row {grid-template-columns:minmax(0,1fr)}
-  .career-step .career-numbered-row {grid-template-columns:minmax(0,1fr) auto}
   .career-numbered-label,.career-step .career-numbered-title {margin-top:23px}
-  .career-step .career-numbered-copy {grid-area:2 / 1 / 3 / -1}
-  .career-step summary::after {grid-area:1 / 2;align-self:start}
 }
 @media(max-width:430px) {
   .career-step dl {grid-template-columns:1fr;gap:2px}

@@ -85,7 +85,7 @@ document.querySelectorAll('[data-case-list]').forEach(list=>{
 });
 function initCaseAccordion(list){
  const cards=[...list.querySelectorAll('.service-case')];
- let expanded;
+ let expanded,gesture=null,suppressClick=false,wheelTravel=0,lastWheel=0,wheelSwitched=false;
  function expand(card){
   if(card===expanded)return;
   expanded=card;
@@ -101,11 +101,53 @@ function initCaseAccordion(list){
   trigger.addEventListener('click',()=>expand(card));
   trigger.addEventListener('focus',()=>{if(trigger.matches(':focus-visible'))expand(card);});
  });
+ function step(direction){
+  const next=cards[cards.indexOf(expanded)+direction];
+  if(next)expand(next);
+ }
+ list.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||event.button!==0)return;
+  suppressClick=false;
+  gesture={id:event.pointerId,x:event.clientX,y:event.clientY,horizontal:false};
+ });
  list.addEventListener('pointermove',event=>{
+  if(gesture?.id===event.pointerId){
+   const dx=Math.abs(event.clientX-gesture.x),dy=Math.abs(event.clientY-gesture.y);
+   if(!gesture.horizontal&&dx>=12&&dx>dy*1.25){
+    gesture.horizontal=true;
+    suppressClick=true;
+    list.setPointerCapture(event.pointerId);
+   }
+   return;
+  }
   if(event.pointerType!=='mouse')return;
   const card=event.target.closest('.service-case');
   if(card)expand(card);
  });
+ window.addEventListener('pointerup',event=>{
+  if(gesture?.id!==event.pointerId)return;
+  const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
+  if(Math.abs(dx)>=36&&Math.abs(dx)>Math.abs(dy)*1.25){
+   suppressClick=true;
+   step(dx<0?1:-1);
+  }
+  gesture=null;
+ });
+ window.addEventListener('pointercancel',event=>{if(gesture?.id===event.pointerId)gesture=null;});
+ list.addEventListener('click',event=>{
+  if(suppressClick&&event.detail){event.preventDefault();event.stopPropagation();}
+ },true);
+ list.addEventListener('wheel',event=>{
+  if(event.ctrlKey||Math.abs(event.deltaX)<=Math.abs(event.deltaY)*1.25)return;
+  event.preventDefault();
+  if(event.timeStamp-lastWheel>180){wheelTravel=0;wheelSwitched=false;}
+  lastWheel=event.timeStamp;
+  wheelTravel+=event.deltaX*(event.deltaMode===1?16:event.deltaMode===2?list.clientWidth:1);
+  if(!wheelSwitched&&Math.abs(wheelTravel)>=36){
+   wheelSwitched=true;
+   step(wheelTravel>0?1:-1);
+  }
+ },{passive:false});
  expand(cards[0]);
 }
 document.querySelectorAll('[data-case-list]').forEach(initCaseAccordion);
@@ -315,22 +357,30 @@ const mentorFan=document.querySelector('#mentor-fan');
 const mentorSlots=[...mentorFan.querySelectorAll('.mentor-slot')];
 const mentorFaces=mentorSlots.map(slot=>slot.querySelector('.mentor-face'));
 const mentorProfile=document.querySelector('#mentor-profile');
-let centerIndex=1,stride=0,fanWidth=0,fanFrame=0,fanOrder=-1;
+let centerIndex=1,stride=0,fanWidth=0,fanFrame=0,fanOrder=-1,previousFanOffset=0;
+let autoFrame=0,resumeTimer=0,fanVisible=false,fanTouched=false,fanDirection=1;
 const previousFanDistance=[];
-function paintFan(){
- fanFrame=0;
+function paintFan(targetLeft){
  if(!stride||!mentorSlots.length)return;
- const position=Math.max(0,Math.min(mentorSlots.length-1,mentorFan.scrollLeft/stride));
+ const scrollLeft=mentorFan.scrollLeft;
+ const left=targetLeft??scrollLeft;
+ // Compensate for browsers that round the scroll position to whole pixels.
+ const offset=targetLeft===undefined?0:scrollLeft-left;
+ const position=Math.max(0,Math.min(mentorSlots.length-1,left/stride));
  centerIndex=Math.round(position);
  mentorSlots.forEach((slot,i)=>{
   if(fanOrder!==centerIndex)slot.style.zIndex=String(mentorSlots.length-Math.abs(i-centerIndex));
-  const distance=Math.round(Math.max(-3,Math.min(3,i-position))*32)/32;
-  if(previousFanDistance[i]===distance)return;
+  const distance=Math.max(-3,Math.min(3,i-position));
+  if(previousFanDistance[i]===distance&&offset===previousFanOffset)return;
   previousFanDistance[i]=distance;
   const depth=Math.abs(distance),drop=Math.min(55,depth*depth*10);
-  mentorFaces[i].style.transform=`translate3d(-50%, ${drop}px, 0) rotate(${distance*6}deg) scale(${1-depth*.035})`;
+  mentorFaces[i].style.transform=`translate3d(calc(-50% + ${offset}px), ${drop}px, 0) rotate(${distance*6}deg) scale(${1-depth*.035})`;
  });
  fanOrder=centerIndex;
+ previousFanOffset=offset;
+}
+function queueFanPaint(){
+ if(!fanFrame)fanFrame=requestAnimationFrame(()=>{fanFrame=0;paintFan();});
 }
 function sizeFan(){
  if(!mentorFan.clientWidth||!mentorSlots.length)return;
@@ -338,6 +388,7 @@ function sizeFan(){
  stride=mentorSlots[0].getBoundingClientRect().width;
  mentorFan.scrollTo({left:centerIndex*stride,behavior:'instant'});
  paintFan();
+ if(autoFrame)scheduleFan(450);
 }
 function goToMentor(i,animate=true){
  const target=Math.max(0,Math.min(mentorSlots.length-1,i));
@@ -345,8 +396,9 @@ function goToMentor(i,animate=true){
  mentorFan.scrollTo({left:target*stride,behavior:animate&&!reduceMotion.matches?'smooth':'instant'});
 }
 mentorFan.addEventListener('scroll',()=>{
- if(!fanFrame)fanFrame=requestAnimationFrame(paintFan);
- if(!autoFrame&&!fanTouched&&fanVisible)scheduleFan(1300);
+ if(autoFrame)return;
+ queueFanPaint();
+ if(!fanTouched&&fanVisible)scheduleFan(1300);
 },{passive:true});
 if(window.ResizeObserver)new ResizeObserver(()=>{if(mentorFan.clientWidth!==fanWidth)sizeFan();}).observe(mentorFan);
 else window.addEventListener('resize',sizeFan,{passive:true});
@@ -385,16 +437,17 @@ function endMentorDrag(event){
 window.addEventListener('pointerup',endMentorDrag);
 window.addEventListener('pointercancel',endMentorDrag);
 
-// Keep a fractional position so rounding by the scroll container cannot stall slow motion.
-let autoFrame=0, resumeTimer=0, fanVisible=false, fanTouched=false, fanDirection=1;
+// Apply scrolling and card transforms in the same frame during autoplay.
 function scheduleFan(delay=0){
- cancelAnimationFrame(autoFrame);
- autoFrame=0;
+ if(autoFrame){
+  cancelAnimationFrame(autoFrame);autoFrame=0;queueFanPaint();
+ }
  clearTimeout(resumeTimer);
  if(!fanVisible||document.hidden||reduceMotion.matches||mentorProfile.open||photoDialog.open||fanTouched||mentorFan.querySelector(':focus-visible'))return;
  if(delay){resumeTimer=setTimeout(()=>scheduleFan(),delay);return;}
  const limit=mentorFan.scrollWidth-fanWidth;
  if(limit<=0)return;
+ cancelAnimationFrame(fanFrame);fanFrame=0;
  let position=mentorFan.scrollLeft,previous=0;
  function advance(now){
   const elapsed=previous?Math.min(now-previous,50):0;
@@ -403,6 +456,7 @@ function scheduleFan(delay=0){
   if(position>=limit)fanDirection=-1;
   else if(position<=0)fanDirection=1;
   mentorFan.scrollLeft=position;
+  paintFan(position);
   autoFrame=requestAnimationFrame(advance);
  }
  autoFrame=requestAnimationFrame(advance);

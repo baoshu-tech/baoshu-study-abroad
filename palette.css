@@ -1,8 +1,30 @@
 /* Brand palette only. Layout remains in the original page styles. */
 :root{--brand-red:#81021f;--brand-cream:#F9F6E5;--brand-brown:#492D22;--brand-muted:color-mix(in srgb,var(--brand-brown) 76%,var(--brand-cream));--ink:var(--brand-brown);--paper:var(--brand-cream);--soft:color-mix(in srgb,var(--brand-red) 5%,var(--brand-cream));--line:#492D2224;--muted:var(--brand-muted);--gold:var(--brand-cream);--wine:var(--brand-red);--flow-bg:var(--brand-red);--flow-text:var(--brand-brown);--flow-muted:var(--brand-muted);--flow-gold:var(--brand-red)}
 html,body.glass-theme,body.glass-theme.is-welcome{background:var(--brand-red);color:var(--brand-brown)}
-body.glass-theme{background:radial-gradient(ellipse at 100% 0,#492D2238,transparent 50%),var(--brand-red)}
-body.glass-theme .site-header{color:var(--brand-cream);background:var(--brand-red)}
+body.glass-theme {
+  --brand-red-gradient:radial-gradient(ellipse at 76% 35%,#f9f6e522,transparent 68%),
+    linear-gradient(125deg,color-mix(in srgb,var(--brand-red) 78%,var(--brand-brown)),var(--brand-red) 80%);
+  --brand-gold-rule:linear-gradient(90deg,#ad7950,#d6b57a 60%,#d6b57a00);
+  --brand-gold-rule-glow:0 0 6px #d6b57a99,0 2px 14px #d6b57a55;
+  background:radial-gradient(ellipse at 100% 0,#492D2238,transparent 50%),var(--brand-red);
+}
+body.glass-theme .site-header{color:var(--brand-cream);background:var(--brand-red-gradient)}
+.brand-motto {
+  display:block;flex:none;width:clamp(116px,34vw,148px);transform:rotate(-7deg);
+}
+.brand-motto img {display:block;width:100%;height:auto}
+.brand-motto::after {
+  content:"";display:block;width:68%;height:2px;margin:2px 0 0 2%;border-radius:10px;
+  background:var(--brand-gold-rule);box-shadow:var(--brand-gold-rule-glow);
+}
+@media (max-width:699px) {
+  .main-nav>.brand-motto {display:none}
+}
+@media (min-width:700px) {
+  body.glass-theme:not(.is-welcome) .main-nav {background:var(--brand-red-gradient)}
+  .site-header>.brand-motto {display:none}
+  .main-nav>.brand-motto {width:clamp(110px,12vw,148px)}
+}
 body.glass-theme .brand{color:var(--brand-cream)}
 body.glass-theme .brand-mark{background:var(--brand-cream);border-radius:8px;padding:3px;box-sizing:border-box}
 .brand-mark img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}

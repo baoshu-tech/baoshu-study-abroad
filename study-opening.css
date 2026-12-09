@@ -307,7 +307,9 @@ body.glass-theme #page-study .offer-announcement {
 body.glass-theme #offers .service-offer-grid {
   display:flex;align-items:stretch;gap:clamp(3px,1.1vw,12px);
   height:clamp(305px,39vw,425px);
+  touch-action:pan-y pinch-zoom;
 }
+#offers .service-offer-grid img {-webkit-user-drag:none;user-select:none}
 body.glass-theme #offers .offer-card {
   --offer-rail:clamp(24px,7vw,77px);
   position:relative;min-width:0;flex:0 0 var(--offer-rail);overflow:hidden;
