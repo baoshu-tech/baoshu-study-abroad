@@ -146,6 +146,13 @@ body.glass-theme #page-career .career-opening h1 > span:last-child {display:bloc
 #page-career .career-card p + p {margin-top:.32em}
 #page-career .career-card p strong {color:var(--career-wine);font-weight:750}
 #page-career .career-card p.career-partner-note {margin-top:-4px;font-size:13px}
+#page-career .career-partners .career-card {
+  background:var(--brand-red);
+  border-color:var(--brand-red);
+}
+#page-career .career-partners .career-card h2 {color:#fff6e5}
+#page-career .career-partners .career-card p {color:#f9e7dd}
+#page-career .career-partners .career-card p strong {color:#ffe2b0}
 .career-block {padding-top:clamp(32px,6vw,84px)}
 .career-block-heading {margin-bottom:clamp(16px,2.7vw,32px)}
 #page-career .career-block-heading h3 {

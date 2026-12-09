@@ -36,12 +36,6 @@ body.glass-theme,body.glass-theme.is-welcome{background:#f3f0eb;color:#25242b}
 .glass-theme .account-tile{opacity:.84}
 .glass-theme .account-device figcaption{color:#69515c}
 .glass-theme #page-about .personal-awards{background:radial-gradient(ellipse at 90% 25%,#edb1a680,transparent 52%),radial-gradient(ellipse at 7% 69%,#c2dbed66,transparent 58%),#f3f0eb!important}
-.glass-theme .page .forbes-honors li{color:#6d3043}
-.glass-theme .forbes-gallery::after{background:linear-gradient(90deg,#f3f0eb80,transparent 28%,transparent 72%,#f3f0eb80),linear-gradient(180deg,#f3f0eb11,transparent 28%,transparent 68%,#f3f0eb88)}
-.glass-theme .forbes-gallery .forbes-main{box-shadow:0 16px 32px #50455320}
-.glass-theme .award-source{color:#8b4455}
-.glass-theme .other-award h3{color:#433740}
-.glass-theme .other-awards{scrollbar-color:#a68a97 transparent}
 .glass-theme #page-about .personal-press{background:radial-gradient(ellipse at 8% 25%,#b5e5de66,transparent 60%),#f3f0eb!important}
 .glass-theme .press-copy h3{color:#2a242c}
 .glass-theme .page .press-quote{color:#625660}
@@ -113,8 +107,7 @@ body.glass-theme,body.glass-theme.is-welcome{background:#f3f0eb;color:#25242b}
 .report-montage{min-width:0;max-width:none;gap:6px;margin:0;grid-template-columns:2.05fr 1fr 1fr}
 .report-page{border-radius:4px;box-shadow:0 4px 13px #3b364322}
 .report-primary{border-radius:6px}
-.report-primary .photo-expand{width:22px;height:22px;right:5px;bottom:5px;font-size:13px}
-.report-secondary .photo-expand{display:none}
+
 .report-page .photo-open:focus-visible{outline:2px solid #8a2f47;outline-offset:-2px}
 
 /* A calm results statement creates a clear transition into the case archive. */
@@ -162,12 +155,11 @@ body.glass-theme,body.glass-theme.is-welcome{background:#f3f0eb;color:#25242b}
 .glass-theme .full-teacher dt{color:#9b758a}
 .glass-theme .page:not(.welcome-screen) .full-teacher dd{color:#6d5869}
 
-.glass-theme .photo-expand{background:#302a36aa;color:#fff4e7;border-color:#fff4}
 @media(max-width:359px){
  .report-compact{grid-template-columns:minmax(0,.83fr) minmax(0,1.28fr);gap:12px;padding:20px 13px}
  .glass-theme #page-study .report-volume h3{font-size:14px;line-height:1.6;margin-bottom:10px}
  .glass-theme #page-study .report-volume p{font-size:10px;line-height:1.85}
- .report-montage{gap:5px}.report-primary .photo-expand{width:19px;height:19px;font-size:12px}
+ .report-montage{gap:5px}
  .glass-theme #page-study .offer-announcement h2{font-size:21px}
  .glass-theme .study-page-intro h1{font-size:33px}
  .glass-theme #page-study .admission-content>h2{font-size:20px}
@@ -191,7 +183,7 @@ body.glass-theme,body.glass-theme.is-welcome{background:#f3f0eb;color:#25242b}
  .glass-theme #page-study .report-volume p{font-size:14px;line-height:2}
  .report-montage{gap:13px;max-width:530px;justify-self:end}
  .report-page{border-radius:7px}.report-primary{border-radius:10px}
- .report-primary .photo-expand{width:29px;height:29px;font-size:17px}
+
  .glass-theme .offer-announcement{padding:42px 40px 46px;border-radius:25px}
  .glass-theme #page-study .offer-announcement h2{font-size:38px;line-height:1.9}
 }

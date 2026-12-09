@@ -28,21 +28,9 @@
  body.glass-theme .accounts-wall{inset:8px -2% 16px;gap:12px}
  body.glass-theme .account-device{top:0;width:36%;max-width:170px}
  body.glass-theme .account-device figcaption{font-size:12px;margin-top:10px}
- body.glass-theme #page-about .personal-awards{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.8fr);gap:38px 64px;align-items:center;padding-top:64px!important;padding-bottom:64px!important}
- body.glass-theme #page-about .personal-awards>.section-heading{margin:0;align-self:center}
- body.glass-theme #page-about .personal-awards h2{font-size:34px;line-height:1.5;letter-spacing:-.8px;text-wrap:balance;margin:0 0 20px}
- body.glass-theme .forbes-honors{font-size:18px;line-height:2.1}
- body.glass-theme .forbes-gallery{width:100%;max-width:720px;aspect-ratio:1.42;margin:0 auto}
- body.glass-theme .other-awards{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;overflow:visible;margin:0;padding:18px 0 0;align-items:start}
- body.glass-theme .other-award{width:100%;min-width:0;flex:none}
- body.glass-theme .other-award>.award-photo{height:132px;aspect-ratio:auto}
- body.glass-theme .other-award .photo-open img{object-fit:contain}
- body.glass-theme .other-award-copy{padding-top:17px}
- body.glass-theme .award-source{font-size:13px;line-height:1.75}
- body.glass-theme .other-award h3{font-size:16px;line-height:1.8;margin-top:6px}
+ body.glass-theme #page-about .personal-awards{padding-top:64px!important;padding-bottom:64px!important}
  body.glass-theme #page-about #media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 46px;padding-top:64px!important;padding-bottom:64px!important}
  body.glass-theme #media>.section-heading{grid-column:1/-1;margin:0}
- body.glass-theme #page-about .personal-press .section-heading h2{font-size:34px;line-height:1.5}
  body.glass-theme #media>.press-feature{display:grid;grid-template-columns:144px minmax(0,1fr);gap:25px;align-items:start;margin:0;padding:0}
  body.glass-theme #media .press-cover{width:144px;max-width:none}
  body.glass-theme #media .press-copy h3{font-size:21px;line-height:1.65;margin:0 0 14px;text-wrap:balance}
@@ -50,8 +38,6 @@
  body.glass-theme #media .press-media-name{font-size:14px;margin-bottom:8px}
  body.glass-theme #media .press-read{font-size:15px;min-height:44px}
  body.glass-theme #page-about .journey-carousel-section{display:block;padding-top:64px!important;padding-bottom:64px!important}
- body.glass-theme #page-about .journey-carousel-section>.section-heading{width:100%;max-width:960px;margin:0 auto 28px;padding:0}
- body.glass-theme #page-about .journey-carousel-section h2{font-size:32px;line-height:1.65;letter-spacing:-.7px;text-wrap:balance}
  body.glass-theme .journey-carousel{width:100%;max-width:960px;margin:0 auto}
  body.glass-theme .journey-slide{aspect-ratio:16/9}
  body.glass-theme .journey-slide figcaption{padding:55px 26px 23px}
@@ -222,11 +208,9 @@
  body.glass-theme #page-about .accounts-intro .brush-title{max-width:440px}
  body.glass-theme .accounts-stage{height:370px;max-width:700px}
  body.glass-theme .account-device{max-width:160px}
- body.glass-theme .forbes-gallery{max-width:600px}
  body.glass-theme .press-feature{grid-template-columns:145px minmax(0,1fr);gap:26px}
  body.glass-theme .press-copy h3{font-size:21px;text-wrap:balance}
  body.glass-theme .page .press-quote{font-size:16px;line-height:1.95}
- body.glass-theme #page-about .journey-carousel-section h2{font-size:28px;line-height:1.6}
  body.glass-theme .journey-carousel{max-width:none}
  body.glass-theme .page .journey-slide p{font-size:15px}
  body.glass-theme #page-study>.admission-stage{width:calc(100% - 64px);margin:0 32px!important;padding-left:28px!important;padding-right:28px!important}

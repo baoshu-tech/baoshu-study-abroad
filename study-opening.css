@@ -26,6 +26,7 @@ body.glass-theme #page-study #admission-title {
 #admission-title span {display:inline-block}
 body.glass-theme #page-study .admission-rates {gap:clamp(14px,3vh,32px) clamp(10px,3vw,42px)}
 body.glass-theme #page-study .admission-rate {padding-bottom:12px}
+#page-study.study-motion-ready .admission-rate:not(.is-visible) {transition:none}
 body.glass-theme #page-study .admission-rate>p {color:#f7e1c5;min-height:1.5em;margin:0 0 4px;font-size:clamp(12px,1.15vw,16px);line-height:1.5}
 body.glass-theme #page-study .admission-rate>strong {color:#fffaf1;font-size:clamp(36px,4.4vw,68px);line-height:1.08}
 #page-study .rate-light {left:12%;right:12%;height:1px;box-shadow:none;background:linear-gradient(90deg,transparent,#e2bc8fa6,transparent)}
@@ -116,7 +117,7 @@ body.glass-theme #page-study .growth-ability {
   position:absolute;left:50%;top:18px;width:var(--card-width);height:var(--card-height);
   padding:0;border:0;border-radius:5px;background:transparent;color:inherit;
   text-align:center;cursor:zoom-in;pointer-events:auto;user-select:none;-webkit-user-select:none;
-  transform:translate(-50%,var(--drop,0px)) perspective(850px) rotate(var(--tilt,0deg)) rotateY(var(--yaw,0deg)) rotateX(2deg) scale(var(--scale,1));
+  transform:translate3d(-50%,0,0);
   transform-origin:50% 85%;font-family:inherit;
 }
 .mentor-insert,.mentor-pocket {position:absolute;display:flex;flex-direction:column;align-items:center;box-sizing:border-box}

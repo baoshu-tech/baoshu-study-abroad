@@ -7,10 +7,10 @@
 @property --path-border-angle {
   syntax:"<angle>";initial-value:0deg;inherits:false;
 }
-.academy-programme .photo-zoom { position: absolute; bottom: 15px; right: 15px; color: var(--brand-red); background: rgba(255, 255, 255, 0.95); padding: 5px 13px; border-radius: 30px; font-size: 12px; z-index: 3; box-shadow: color-mix(in srgb,var(--brand-red) 6.3%,transparent) 0px 5px 20px; }
-.academy-programme .photo:hover .photo-zoom { background: rgb(255, 255, 255); transform: translateY(-2px); }
-.academy-programme .photo-zoom { color: var(--path-rose-light); background: rgba(33, 28, 27, 0.91); border: 1px solid rgba(255, 255, 255, 0.106); box-shadow: rgba(0, 0, 0, 0.133) 0px 5px 20px; }
-.academy-programme .photo:hover .photo-zoom { background: rgb(52, 35, 29); }
+
+
+
+
 .academy-programme .sg-step-view .curve-node small { max-width: 200px; line-height: 1.7; }
 @media (max-width: 760px) {
   .academy-programme .sg-step-view .curve-node small { max-width: 95px; line-height: 1.6; }

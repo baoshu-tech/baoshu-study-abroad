@@ -1,9 +1,9 @@
 body.glass-theme #page-young .young-meeting-heading h2{font-size:clamp(1.5rem,7.18vw,2rem);line-height:1.4;letter-spacing:-.045em}
 body.glass-theme #page-young .young-meeting-heading h2>span{display:block}
-body.glass-theme #page-young .young-meeting-book{--young-book-height:390px;max-width:1080px;margin:0 auto;perspective:1500px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:6px}
+body.glass-theme #page-young .young-meeting-book{--young-book-height:390px;max-width:1080px;margin:0 auto;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:6px}
 body.glass-theme #page-young .young-book-cover{padding:10px 7px 13px;border-radius:9px 9px 14px 14px;background:radial-gradient(ellipse at 75% 0,#f9f6e531,transparent 70%),linear-gradient(125deg,#492d22,#81021f 78%);box-shadow:0 18px 32px #492d222c,0 3px 0 #492d22}
-body.glass-theme #page-young .young-book-deck{position:relative;display:grid;height:var(--young-book-height);min-height:0;perspective:1500px;transform-style:preserve-3d;border-radius:4px;background:#e6d7be;box-shadow:0 3px 0 #f9f6e5,0 5px 0 #ad9887,0 7px 0 #f9f6e5}
-body.glass-theme #page-young .young-gatherings .young-book-spread{grid-area:1/1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);min-height:0;height:100%;margin:0;overflow:visible}
+body.glass-theme #page-young .young-book-deck{position:relative;display:grid;height:var(--young-book-height);min-height:0;perspective:clamp(900px,145vw,1750px);touch-action:pan-y;touch-action:pan-y pinch-zoom;border-radius:4px;background:#e6d7be;box-shadow:0 3px 0 #f9f6e5,0 5px 0 #ad9887,0 7px 0 #f9f6e5}
+body.glass-theme #page-young .young-gatherings .young-book-spread{grid-area:1/1;min-width:0;display:grid;visibility:hidden;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);min-height:0;height:100%;margin:0;overflow:visible}
 body.glass-theme #page-young .young-meeting-book .young-book-page{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;min-width:0;min-height:0;height:100%;padding:18px 13px;overflow:hidden;color:var(--brand-brown);background:#f9f6e5}
 body.glass-theme #page-young .young-meeting-book .young-book-text{align-items:flex-start;justify-content:flex-start;gap:0;border-radius:4px 0 0 4px;background:linear-gradient(90deg,#fffdf3,#f9f6e5 87%,#d8c8ad);font-weight:400;text-align:left;box-shadow:inset -1px 0 0 #492d2233}
 body.glass-theme #page-young .young-book-copy{display:flow-root;width:100%;min-width:0;font-size:calc(.875rem * var(--young-book-copy-scale,1))}
@@ -27,16 +27,43 @@ body.glass-theme #page-young .young-meeting-book .young-book-photo{display:flex;
 body.glass-theme #page-young .young-meeting-book .young-book-photo:first-child{transform:rotate(-1.1deg)}
 body.glass-theme #page-young .young-meeting-book .young-book-photo:last-child{transform:rotate(1.1deg)}
 body.glass-theme #page-young .young-meeting-book .young-book-photo img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #492d2238)}
-body.glass-theme #page-young .young-meeting-book.is-turning .young-book-photo{pointer-events:none}
-body.glass-theme #page-young .young-book-turn{position:absolute;inset:0;z-index:5;pointer-events:none;transform-style:preserve-3d}
-body.glass-theme #page-young .young-book-hold{position:absolute;top:0;bottom:0;width:50%;z-index:1}
-body.glass-theme #page-young .young-book-sheet{position:absolute;top:0;bottom:0;width:50%;z-index:2;transform-style:preserve-3d;will-change:transform}
-body.glass-theme #page-young .young-book-sheet.is-forward{right:0;transform-origin:left center}
-body.glass-theme #page-young .young-book-sheet.is-backward{left:0;transform-origin:right center}
-body.glass-theme #page-young .young-book-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:-7px 5px 18px #492d223b}
-body.glass-theme #page-young .young-book-face.is-back{transform:rotateY(180deg)}
-body.glass-theme #page-young .young-book-face::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#492d2240,transparent 45%,#fffdf329);pointer-events:none}
-body.glass-theme #page-young .young-book-turn .young-book-page{height:100%}
+body.glass-theme #page-young .young-gatherings .young-book-spread:is(.is-current,.is-turn-target){visibility:visible}
+body.glass-theme #page-young .young-meeting-book.is-turning .young-book-spread.is-current{visibility:hidden}
+body.glass-theme #page-young .young-book-motion{
+ position:absolute;inset:0;z-index:2;pointer-events:none;transform-style:preserve-3d;
+}
+body.glass-theme #page-young :is(.young-book-stationary,.young-book-turn-shadow){
+ position:absolute;inset-block:0;width:50%;
+}
+body.glass-theme #page-young .young-book-stationary{left:0;transform:translateZ(.35px)}
+body.glass-theme #page-young .young-book-turn-shadow{
+ right:0;transform:translateZ(.5px);background:linear-gradient(90deg,#3117079e,transparent 70%);
+}
+body.glass-theme #page-young [data-turn-direction="backward"] .young-book-stationary{left:auto;right:0}
+body.glass-theme #page-young [data-turn-direction="backward"] .young-book-turn-shadow{
+ left:0;right:auto;background:linear-gradient(270deg,#3117079e,transparent 70%);
+}
+body.glass-theme #page-young .young-book-paper-piece{
+ position:absolute;inset-block:0;left:50%;width:var(--young-piece-width);
+ transform-style:preserve-3d;transform-origin:left center;
+}
+body.glass-theme #page-young [data-turn-direction="backward"] .young-book-paper-piece{
+ left:calc(50% - var(--young-piece-width));transform-origin:right center;
+}
+body.glass-theme #page-young .young-book-paper-face{
+ position:absolute;inset:0 -.45px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+body.glass-theme #page-young .young-book-paper-face.is-back{transform:rotateY(180deg)}
+body.glass-theme #page-young .young-meeting-book .young-book-paper-face>.young-book-page{
+ position:absolute;inset:0 auto 0 calc(var(--young-paper-offset) + .45px);width:var(--young-paper-width);
+}
+body.glass-theme #page-young .young-book-paper-face::after{
+ content:"";position:absolute;inset:0;background:#4f2c1b;opacity:var(--young-paper-shade,0);
+}
+body.glass-theme #page-young .young-book-spread.is-turn-target :is(.young-book-copy,.young-book-photo),
+body.glass-theme #page-young .young-book-paper-face.is-back :is(.young-book-copy,.young-book-photo){
+ opacity:var(--young-incoming-ink,0);
+}
 body.glass-theme #page-young .young-book-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1080px;margin:23px auto 0;color:var(--brand-red);font-size:.875rem}
 body.glass-theme #page-young .young-book-controls>div{display:flex;gap:9px}
 body.glass-theme #page-young .young-book-controls button{min-height:44px;padding:8px 17px;border:1px solid #f9f6e52b;border-radius:23px;background:var(--young-panel-surface);color:var(--brand-cream);font-size:.875rem}
@@ -53,9 +80,9 @@ body.glass-theme #page-young .young-book-controls button:disabled{opacity:.35;cu
  body.glass-theme #page-young .young-meeting-heading .young-banner-surface{height:100%;min-height:0;padding:12px 24px;border-radius:21px}
  body.glass-theme #page-young .young-meeting-heading h2{font-size:clamp(1.4rem,2.5vw,2rem);line-height:1.35}
  body.glass-theme #page-young .young-meeting-heading h2>span{display:inline-block}
- body.glass-theme #page-young .young-meeting-book{width:100%;height:100%;min-height:0;max-width:960px;perspective:2100px}
+ body.glass-theme #page-young .young-meeting-book{width:100%;height:100%;min-height:0;max-width:960px}
  body.glass-theme #page-young .young-book-cover{height:100%;padding:12px 11px 15px;border-radius:10px 10px 16px 16px}
- body.glass-theme #page-young .young-book-deck{height:100%;perspective:2100px}
+ body.glass-theme #page-young .young-book-deck{height:100%}
  body.glass-theme #page-young .young-meeting-book .young-book-page{padding:22px 25px}
  body.glass-theme #page-young .young-book-copy{font-size:calc(1rem * var(--young-book-copy-scale,1))}
  body.glass-theme #page-young .young-meeting-book .young-book-text h3{font-size:1.875em;margin-bottom:.65em}
@@ -66,9 +93,5 @@ body.glass-theme #page-young .young-book-controls button:disabled{opacity:.35;cu
 @media(min-width:700px) and (max-width:899px){
  body.glass-theme #page-young .young-gatherings>.young-wrap>.young-book-stage{height:calc(100svh - 188px)}
 }
-@media(prefers-reduced-motion:reduce){
- body.glass-theme #page-young .young-book-sheet{will-change:auto}
-}
-
 body.glass-theme #page-young .young-meeting-book.is-dragging,body.glass-theme #page-young .young-meeting-book.is-dragging .young-book-photo{cursor:grabbing}
-body.glass-theme #page-young .young-meeting-book .young-book-photo{cursor:grab;touch-action:pan-y}
+body.glass-theme #page-young .young-meeting-book .young-book-photo{cursor:zoom-in}

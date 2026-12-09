@@ -14,28 +14,20 @@ body.is-welcome .site-header,body.is-welcome .main-nav,body.is-welcome .site-foo
 @media(min-width:600px){.welcome-screen{padding:36px 7% 30px}.welcome-wall{width:112%;top:-55px;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:190px;gap:14px;height:650px;transform:translateX(-50%) rotate(-4deg)}.tile-award{grid-column:1;grid-row:1}.tile-portrait{grid-column:3;grid-row:1 / span 2}.tile-signing{grid-column:5;grid-row:1}.tile-education-tour{grid-column:2;grid-row:1}.tile-magazine{grid-column:4;grid-row:1 / span 2}.tile-interview{grid-column:1;grid-row:2}.tile-speech{grid-column:2;grid-row:2}.tile-classroom{grid-column:5;grid-row:2}.tile-gathering{grid-column:1 / span 2;grid-row:3}.tile-conversation{grid-column:3 / span 3;grid-row:3}.welcome-content{max-width:540px}.welcome-copy h1{font-size:51px}.page .welcome-subtitle{font-size:20px;letter-spacing:3px}.welcome-kicker{font-size:9px;letter-spacing:3px}.welcome-metrics{padding:29px 0 25px;margin:31px 0}.welcome-metrics .metric-value{font-size:60px}.welcome-metrics .metric:first-child .metric-value{font-size:51px}.welcome-metrics .metric-unit{font-size:15px;margin-left:4px}.page .welcome-metrics .metric p{font-size:11px;letter-spacing:.5px}.welcome-enter{min-height:61px;font-size:15px;gap:25px}.page .welcome-signoff{font-size:9px;margin-top:20px}}
 @media(min-width:1000px){.welcome-screen{padding-bottom:32px}.welcome-wall{grid-auto-rows:245px;gap:16px;height:800px;top:-85px;max-width:2000px}.welcome-tile{border-radius:11px}.welcome-content{max-width:610px;}.welcome-copy h1{font-size:58px;letter-spacing:2px}.page .welcome-subtitle{font-size:21px}.welcome-metrics .metric-value{font-size:68px}.welcome-metrics .metric:first-child .metric-value{font-size:60px}.welcome-metrics .metric-unit{font-size:17px}.welcome-metrics{margin:32px 0;padding:28px 0 26px}.page .welcome-metrics .metric p{font-size:12px}.welcome-enter{width:520px;max-width:100%;margin:0 auto;font-size:15px;min-height:62px}.welcome-wash{background:linear-gradient(180deg,#30081415 0%,#360d1940 23%,#330b1899 37%,#2c0712ed 54%,#2c0712 66%)}.page .welcome-signoff{margin-top:21px}}
 
-
 /* Component layout: profile.css */
 /* Personal profile: original photography, readable awards and editorial coverage. */
 #page-about .about-intro{padding-bottom:27px}#page-about .about-intro h1{margin-bottom:14px}#page-about .about-intro p{font-size:12px;margin:0;letter-spacing:.5px}
-#page-about .personal-awards{padding-top:34px;padding-bottom:44px;background:#350d19}#page-about .personal-awards .section-heading{margin-bottom:24px}#page-about .personal-awards h2{font-size:25px;line-height:1.45;letter-spacing:-.7px;margin-bottom:15px}.forbes-honors{list-style:none;padding:0;margin:0;color:#e9ccaa;font-size:15px;line-height:1.9;font-weight:500}.forbes-honors li:before{content:'·';margin-right:9px;color:#f0c897}
-/* Five landscape photographs, layered as a single horizontal composition. */
-.award-photo{margin:0;min-width:0;overflow:hidden}.photo-open{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:0;background:#d7d3d0;cursor:zoom-in;overflow:hidden;line-height:0}.photo-open img{display:block;width:100%;height:100%;object-fit:cover}.photo-open:focus-visible{outline:3px solid #f0c99c;outline-offset:-4px}.photo-expand{position:absolute;right:7px;bottom:7px;width:23px;height:23px;display:grid;place-items:center;border:1px solid #fff4;color:#fff;background:#1a091a55;border-radius:50%;font-size:14px;line-height:1;backdrop-filter:blur(6px)}
-.forbes-gallery{position:relative;isolation:isolate;display:block;aspect-ratio:1.42;width:100%;max-width:880px;margin:36px auto 10px;background:radial-gradient(ellipse at 50% 55%,#c6986720,transparent 70%)}
-.forbes-gallery .award-photo{position:absolute;aspect-ratio:1.6;overflow:visible;border:3px solid #f1dac4;box-shadow:0 8px 20px #12030b70;transform:rotate(var(--tilt));transition:transform .25s ease,box-shadow .25s ease;transform-origin:center center;border-radius:5px}.forbes-gallery .photo-open{border-radius:2px}.forbes-gallery .photo-open img{object-fit:cover}.forbes-gallery .award-photo:hover,.forbes-gallery .award-photo:focus-within{z-index:9;transform:rotate(0) scale(1.04);box-shadow:0 14px 28px #12030b99}
-.forbes-gallery .forbes-main{width:68%;left:16%;top:28%;z-index:4;--tilt:-3deg}.forbes-gallery .forbes-event{width:52%;left:-1%;top:0;z-index:2;--tilt:-9deg}.forbes-gallery .forbes-forum{width:48%;right:-1%;top:0;z-index:3;--tilt:7deg}.forbes-gallery .forbes-international{width:43%;left:0;top:59%;z-index:5;--tilt:-7deg}.forbes-gallery .forbes-closeup{width:48%;right:0;top:56%;z-index:6;--tilt:7deg}.forbes-gallery .photo-expand{width:19px;height:19px;font-size:12px;bottom:5px;right:5px}
-.other-awards{margin-top:28px;border-top:1px solid #82515b66;display:flex;flex-wrap:nowrap;align-items:flex-start;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#996573 #350d19;padding:22px 2px 15px}.other-awards:focus-visible{outline:1px solid #e8c79a;outline-offset:4px}.other-award{min-width:0;flex:0 0 132px;scroll-snap-align:start}.other-award>.award-photo{height:88px;background:#d9d6d3;border-radius:3px;overflow:hidden}.other-award .photo-open img{object-fit:contain}.other-award .photo-expand{width:17px;height:17px;font-size:11px;right:4px;bottom:4px}.other-award-copy{padding:10px 0 0}.award-source{font-size:8px;letter-spacing:.1px;color:#cba67e;line-height:1.7;display:block}.other-award h3{font-size:11px;line-height:1.75;letter-spacing:0;margin:4px 0 0}
-#page-about .personal-press{background:#260a13;padding-top:44px;padding-bottom:48px}#page-about .personal-press .section-heading{margin-bottom:26px}#page-about .personal-press h2{font-size:27px}.press-feature{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:16px;align-items:start}.press-cover{margin:0;max-width:200px;width:100%;justify-self:start}.press-cover .photo-open{height:auto;background:#d4d5d5}.press-cover img{height:auto;object-fit:contain}.press-copy .eyebrow{font-size:10px;color:#cba67e}.press-copy{min-width:0}.press-copy h3{font-size:15px;font-weight:650;line-height:1.65;margin:0 0 12px;letter-spacing:0}.page .press-quote{font-size:11px;line-height:1.95;color:#cbb4b7;margin:0 0 16px}.press-read{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:9px 11px;border:1px solid #d8b487;color:#efd6b2;font-size:11px;font-weight:500}.press-read:hover{background:#5d2636}.press-read>span:last-child{font-size:17px}@media(max-width:359px){#page-about .personal-awards h2{font-size:22px}.forbes-honors{font-size:13px}.other-award{flex-basis:118px}.other-award>.award-photo{height:79px}.other-award h3{font-size:11px}.forbes-gallery .award-photo{border-width:2px}.press-feature{grid-template-columns:92px minmax(0,1fr);gap:14px}.press-copy h3{font-size:14px}.page .press-quote{font-size:10px}.press-read{font-size:10px;padding:8px}}
-@media(min-width:600px){#page-about .personal-awards{padding-top:50px;padding-bottom:65px}#page-about .personal-awards h2{font-size:34px}.forbes-honors{font-size:19px}.forbes-gallery{margin-top:50px}.other-award{flex-basis:155px}.other-award>.award-photo{height:103px}.other-award h3{font-size:12px}.award-source{font-size:9px}.press-feature{grid-template-columns:minmax(140px,200px) minmax(0,1fr);gap:28px}.press-cover{max-width:200px}.press-copy h3{font-size:22px}.page .press-quote{font-size:13px}#page-about .personal-press{padding-top:65px;padding-bottom:65px}}
-@media(min-width:1000px){#page-about .personal-awards h2{font-size:40px}.forbes-gallery{max-width:880px}.other-awards{gap:20px;overflow:visible;padding-bottom:0}.other-award{flex:1 1 0}.other-award>.award-photo{height:auto;aspect-ratio:1.5}.other-award h3{font-size:13px}.award-source{font-size:10px}.press-feature{grid-template-columns:220px minmax(0,1fr);gap:40px;max-width:960px}.press-cover{max-width:220px}.press-copy h3{max-width:600px;font-size:26px}.page .press-quote{max-width:570px;font-size:14px}.press-read{max-width:360px}#page-about .personal-press h2{font-size:40px}}
-
-@media(prefers-reduced-motion:reduce){.forbes-gallery .award-photo{transition:none}}
+#page-about .personal-awards{padding-top:34px;padding-bottom:44px;background:#350d19}
+/* Shared photo-preview controls. */
+.award-photo{margin:0;min-width:0;overflow:hidden}.photo-open{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:0;background:#d7d3d0;cursor:zoom-in;overflow:hidden;line-height:0}.photo-open img{display:block;width:100%;height:100%;object-fit:cover}.photo-open:focus-visible{outline:3px solid #f0c99c;outline-offset:-4px}
+#page-about .personal-press{background:#260a13;padding-top:44px;padding-bottom:48px}.press-feature{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:16px;align-items:start}.press-cover{margin:0;max-width:200px;width:100%;justify-self:start}.press-cover .photo-open{height:auto;background:#d4d5d5}.press-cover img{height:auto;object-fit:contain}.press-copy .eyebrow{font-size:10px;color:#cba67e}.press-copy{min-width:0}.press-copy h3{font-size:15px;font-weight:650;line-height:1.65;margin:0 0 12px;letter-spacing:0}.page .press-quote{font-size:11px;line-height:1.95;color:#cbb4b7;margin:0 0 16px}.press-read{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:9px 11px;border:1px solid #d8b487;color:#efd6b2;font-size:11px;font-weight:500}.press-read:hover{background:#5d2636}.press-read>span:last-child{font-size:17px}@media(max-width:359px){.press-feature{grid-template-columns:92px minmax(0,1fr);gap:14px}.press-copy h3{font-size:14px}.page .press-quote{font-size:10px}.press-read{font-size:10px;padding:8px}}
+@media(min-width:600px){#page-about .personal-awards{padding-top:50px;padding-bottom:65px}.press-feature{grid-template-columns:minmax(140px,200px) minmax(0,1fr);gap:28px}.press-cover{max-width:200px}.press-copy h3{font-size:22px}.page .press-quote{font-size:13px}#page-about .personal-press{padding-top:65px;padding-bottom:65px}}
+@media(min-width:1000px){.press-feature{grid-template-columns:220px minmax(0,1fr);gap:40px;max-width:960px}.press-cover{max-width:220px}.press-copy h3{max-width:600px;font-size:26px}.page .press-quote{max-width:570px;font-size:14px}.press-read{max-width:360px}}
 
 /* A single photograph at a time keeps each visit collection light on mobile. */
-#page-about .journey-carousel-section{padding-top:38px;padding-bottom:28px;background:#210911}#page-about .journey-carousel-section+.journey-carousel-section{padding-top:34px}#page-about .journey-carousel-section .section-heading{margin-bottom:20px}#page-about .journey-carousel-section h2{font-size:28px;line-height:1.35;margin:10px 0 0}.journey-carousel{min-width:0}.journey-track{position:relative;display:flex;gap:12px;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:4px}.journey-track::-webkit-scrollbar{display:none}.journey-track:focus-visible{outline:2px solid #e8c79a;outline-offset:5px}.journey-slide{position:relative;flex:0 0 100%;min-width:0;margin:0;aspect-ratio:1.5;scroll-snap-align:start;overflow:hidden;background:#3b1a24}.journey-slide .photo-open{position:absolute;inset:0;background:#3b1a24}.journey-slide img{width:100%;height:100%;object-fit:cover}.journey-slide .photo-expand{top:10px;right:10px;bottom:auto}.journey-slide figcaption{position:absolute;inset:auto 0 0;padding:30px 17px 15px;background:linear-gradient(transparent,#12050dcc);pointer-events:none}.page .journey-slide h3{font-size:17px;line-height:1.5;color:#fff1e3;margin:0 0 5px;font-weight:600}.page .journey-slide p{font-size:10px;line-height:1.8;color:#ebd8d3;margin:0;max-width:95%}.journey-controls{display:flex;align-items:center;justify-content:space-between;margin-top:9px;gap:16px;min-height:44px}.journey-position{color:#e6c59c;font-size:13px;letter-spacing:1.5px;font-variant-numeric:tabular-nums}.journey-total{font-size:10px;color:#aa8591}.journey-arrows{display:flex;gap:5px}.journey-arrows button{display:grid;place-items:center;width:44px;height:44px;color:#e8c79a;font-size:23px;border:1px solid #87545f66;border-radius:50%}.journey-arrows button:hover{background:#643145}.page .journey-note{font-size:10px;line-height:1.8;margin:10px 0 0;color:#a9838e}
-@media(max-width:359px){.journey-slide figcaption{padding:28px 12px 12px}.page .journey-slide h3{font-size:15px}.page .journey-slide p{font-size:9px}#page-about .journey-carousel-section h2{font-size:25px}}
-@media(min-width:600px){#page-about .journey-carousel-section{padding-top:50px;padding-bottom:38px}.journey-carousel{max-width:920px}.journey-slide{aspect-ratio:1.8}.journey-slide figcaption{padding:45px 25px 20px}.page .journey-slide h3{font-size:23px}.page .journey-slide p{font-size:13px}#page-about .journey-carousel-section h2{font-size:35px}.page .journey-note{font-size:12px}}
-
+#page-about .journey-carousel-section{padding-top:38px;padding-bottom:28px;background:#210911}#page-about .journey-carousel-section+.journey-carousel-section{padding-top:34px}.journey-carousel{min-width:0}.journey-track{position:relative;display:flex;gap:12px;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:4px}.journey-track::-webkit-scrollbar{display:none}.journey-track:focus-visible{outline:2px solid #e8c79a;outline-offset:5px}.journey-slide{position:relative;flex:0 0 100%;min-width:0;margin:0;aspect-ratio:1.5;scroll-snap-align:start;overflow:hidden;background:#3b1a24}.journey-slide .photo-open{position:absolute;inset:0;background:#3b1a24}.journey-slide img{width:100%;height:100%;object-fit:cover}.journey-slide figcaption{position:absolute;inset:auto 0 0;padding:30px 17px 15px;background:linear-gradient(transparent,#12050dcc);pointer-events:none}.page .journey-slide h3{font-size:17px;line-height:1.5;color:#fff1e3;margin:0 0 5px;font-weight:600}.page .journey-slide p{font-size:10px;line-height:1.8;color:#ebd8d3;margin:0;max-width:95%}.journey-controls{display:flex;align-items:center;justify-content:space-between;margin-top:9px;gap:16px;min-height:44px}.journey-position{color:#e6c59c;font-size:13px;letter-spacing:1.5px;font-variant-numeric:tabular-nums}.journey-total{font-size:10px;color:#aa8591}.journey-arrows{display:flex;gap:5px}.journey-arrows button{display:grid;place-items:center;width:44px;height:44px;color:#e8c79a;font-size:23px;border:1px solid #87545f66;border-radius:50%}.journey-arrows button:hover{background:#643145}.page .journey-note{font-size:10px;line-height:1.8;margin:10px 0 0;color:#a9838e}
+@media(max-width:359px){.journey-slide figcaption{padding:28px 12px 12px}.page .journey-slide h3{font-size:15px}.page .journey-slide p{font-size:9px}}
+@media(min-width:600px){#page-about .journey-carousel-section{padding-top:50px;padding-bottom:38px}.journey-carousel{max-width:920px}.journey-slide{aspect-ratio:1.8}.journey-slide figcaption{padding:45px 25px 20px}.page .journey-slide h3{font-size:23px}.page .journey-slide p{font-size:13px}.page .journey-note{font-size:12px}}
 
 /* Component layout: accounts.css */
 /* The account wall follows the reference: a central phone and softly faded rows. */
@@ -57,7 +49,6 @@ body.is-welcome .site-header,body.is-welcome .main-nav,body.is-welcome .site-foo
 .account-phone::after { content: ''; position: absolute; top: 40px; right: -7px; width: 3px; height: 27px; border-radius: 0 2px 2px 0; background: #99858b; }
 .account-device figcaption { color: #ead2b1; font-size: 8px; line-height: 1.7; white-space: nowrap; margin-top: 9px; text-align: center; letter-spacing: .4px; }
 .glass-theme .page .welcome-subtitle { font-size: 15px; letter-spacing: .2px; }
-.glass-theme #page-about .journey-carousel-section h2 { font-size: 24px; line-height: 1.65; margin-top: 9px; letter-spacing: -.4px; }
 @media(max-width:359px) {
   .glass-theme .accounts-intro h1 { font-size: 30px; }
   .glass-theme #page-about .accounts-subtitle { font-size: 11px; }
@@ -68,7 +59,6 @@ body.is-welcome .site-header,body.is-welcome .main-nav,body.is-welcome .site-foo
   .account-phone .photo-open { border-radius: 15px; }
   .account-phone::after { right: -6px; }
   .account-device figcaption { font-size: 7px; letter-spacing: 0; }
-  .glass-theme #page-about .journey-carousel-section h2 { font-size: 22px; }
   .glass-theme .page .welcome-subtitle { font-size: 12px; }
 }
 @media(min-width:700px) {
@@ -84,16 +74,13 @@ body.is-welcome .site-header,body.is-welcome .main-nav,body.is-welcome .site-foo
   .glass-theme .accounts-intro h1 { font-size: 46px; }
   .glass-theme #page-about .accounts-subtitle { font-size: 19px; }
   .glass-theme .page .welcome-subtitle { font-size: 19px; }
-  .glass-theme #page-about .journey-carousel-section h2 { font-size: 30px; }
 }
 @media(min-width:1050px) {
   .accounts-stage { height: 440px; }
   .accounts-wall { gap: 14px; }
   .glass-theme .accounts-intro h1 { font-size: 50px; }
   .glass-theme #page-about .accounts-subtitle { font-size: 21px; }
-  .glass-theme #page-about .journey-carousel-section h2 { font-size: 31px; }
 }
-
 
 /* Component layout: brush.css */
 /* The generated brush artwork is a single-color title; all other type stays Heiti. */
@@ -130,86 +117,20 @@ body.is-welcome .site-header,body.is-welcome .main-nav,body.is-welcome .site-foo
 .glass-theme .welcome-copy .brush-title { max-width: 500px; margin-bottom: 9px; }
 .glass-theme .accounts-stage { margin-top: 24px; }
 
-/* One uninterrupted central image; the remaining four sit in a faded rear layer. */
-.glass-theme .forbes-gallery {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 1000px;
-  aspect-ratio: 1.3;
-  margin: 27px auto 15px;
-  background: transparent;
-}
-.glass-theme .forbes-gallery::after {
-  content: '';
-  position: absolute;
-  inset: -5% -6%;
-  z-index: 3;
-  pointer-events: none;
-  background: linear-gradient(90deg,#502238b3,transparent 27%,transparent 73%,#3d1a30b3),linear-gradient(180deg,#56233538,transparent 30%,transparent 65%,#3f182a99);
-  -webkit-mask-image: radial-gradient(ellipse, #000 40%, transparent 76%);
-  mask-image: radial-gradient(ellipse, #000 40%, transparent 76%);
-}
-.glass-theme .forbes-gallery .award-photo {
-  border: 1px solid #f6ddbd2e;
-  border-radius: 12px;
-  box-shadow: 0 8px 18px #16061038;
-}
-.glass-theme .forbes-gallery .photo-open { border-radius: 11px; }
-.glass-theme .forbes-gallery .award-photo:not(.forbes-main) {
-  width: 56%;
-  aspect-ratio: 1.6;
-  z-index: 1;
-  opacity: .5;
-  filter: saturate(.65);
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 48%, #0006 85%, transparent 105%);
-  mask-image: radial-gradient(ellipse at center, #000 48%, #0006 85%, transparent 105%);
-  transform: rotate(var(--tilt));
-}
-.glass-theme .forbes-gallery .forbes-event { left: -4%; top: 0; right: auto; bottom: auto; --tilt: -9deg; }
-.glass-theme .forbes-gallery .forbes-forum { right: -4%; top: 0; left: auto; bottom: auto; --tilt: 8deg; }
-.glass-theme .forbes-gallery .forbes-international { left: -4%; bottom: 0; top: auto; right: auto; --tilt: -7deg; }
-.glass-theme .forbes-gallery .forbes-closeup { right: -4%; bottom: 0; top: auto; left: auto; --tilt: 7deg; }
-.glass-theme .forbes-gallery .forbes-main {
-  width: 88%;
-  aspect-ratio: 1.5;
-  left: 50%;
-  top: 50%;
-  right: auto;
-  bottom: auto;
-  z-index: 5;
-  opacity: 1;
-  filter: none;
-  transform: translate(-50%,-50%);
-  border: 1px solid #f9e0c373;
-  border-radius: 15px;
-  box-shadow: 0 14px 30px #14040e66,0 0 0 5px #efd3b509;
-}
-.glass-theme .forbes-gallery .forbes-main .photo-open { border-radius: 14px; }
-.glass-theme .forbes-gallery .forbes-main:is(:hover,:focus-within) { z-index: 5; transform: translate(-50%,-50%); }
-.glass-theme .forbes-gallery .award-photo:not(.forbes-main):hover { z-index: 1; transform: rotate(var(--tilt)); }
-.glass-theme .forbes-gallery .award-photo:not(.forbes-main):focus-within { z-index: 6; opacity: 1; filter: none; -webkit-mask-image: none; mask-image: none; transform: rotate(0); }
-.glass-theme .forbes-gallery .award-photo:not(.forbes-main) .photo-expand { display: none; }
 @media(max-width:359px) {
   .glass-theme #page-about .accounts-subtitle,
   .glass-theme .page .welcome-subtitle { font-size: 10px; }
-  .glass-theme .forbes-gallery { margin-top: 22px; }
 }
 @media(min-width:700px) {
   .glass-theme #page-about .accounts-subtitle,
   .glass-theme .page .welcome-subtitle { font-size: 16px; letter-spacing: .5px; }
   .glass-theme .accounts-intro .brush-title { max-width: 620px; margin-bottom: 12px; }
-  .glass-theme .forbes-gallery { aspect-ratio: 1.65; margin-top: 35px; }
-  .glass-theme .forbes-gallery .forbes-main { width: 82%; border-radius: 22px; }
-  .glass-theme .forbes-gallery .forbes-main .photo-open { border-radius: 21px; }
-  .glass-theme .forbes-gallery .award-photo:not(.forbes-main) { width: 52%; border-radius: 17px; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .glass-theme .forbes-gallery.is-awaiting .forbes-main { opacity: 0; }
   .glass-theme .forbes-gallery.is-revealed .forbes-main { animation: forbes-central-reveal .85s ease-out both; }
   @keyframes forbes-central-reveal { from { opacity: 0; } to { opacity: 1; } }
 }
-
 
 /* Unified visual direction */
 /* Continuous burgundy surfaces, open editorial layouts and restrained transitions. */
@@ -242,22 +163,7 @@ html{scroll-padding-top:102px}
 .glass-theme .accounts-mist{background:linear-gradient(90deg,#40142680,transparent 25%,transparent 75%,#40142680),linear-gradient(180deg,transparent 50%,#3c1425cc)}
 .glass-theme .account-device figcaption{font-size:9px;letter-spacing:.2px;color:#cba98f}
 .glass-theme #page-about .personal-awards{padding-top:32px!important}
-.glass-theme #page-about .personal-awards h2{font-size:24px;line-height:1.6;margin-bottom:13px}
-.glass-theme .forbes-honors{font-size:14px;line-height:1.9;color:#dec19e}
-.glass-theme .forbes-gallery{margin-top:28px}
-.glass-theme .forbes-gallery .award-photo{border:0;box-shadow:none}
-.glass-theme .forbes-gallery .forbes-main{border:0;box-shadow:0 12px 30px #11040c44;border-radius:13px}
-.glass-theme .forbes-gallery .forbes-main .photo-open{border-radius:13px}
-.glass-theme .forbes-gallery::after{background:linear-gradient(90deg,#40132680,transparent 28%,transparent 72%,#40132680),linear-gradient(180deg,#40132622,transparent 28%,transparent 68%,#40132680)}
-.glass-theme .other-awards{margin-top:27px;padding:9px 0 14px;gap:15px;border:0;scrollbar-color:#8c5d6b transparent}
-.glass-theme .other-award{flex:0 0 132px;padding:0;background:none;box-shadow:none;border:0}
-.glass-theme .other-award>.award-photo{height:88px;border:0;border-radius:8px;background:transparent}
-.glass-theme .other-award .photo-open{background:#d8d2ce;border-radius:8px}
-.glass-theme .other-award-copy{padding:13px 0 0}
-.glass-theme .award-source{font-size:10px;letter-spacing:0;color:#bfa38e}
-.glass-theme .other-award h3{font-size:12px;line-height:1.8;font-weight:500}
 .glass-theme #page-about .personal-press{padding-top:47px!important;padding-bottom:50px!important}
-.glass-theme #page-about .personal-press h2{font-size:26px;line-height:1.6}
 .glass-theme .press-feature{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:18px;align-items:start;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .glass-theme .press-feature+.press-feature{margin-top:36px;padding-top:0;border:0}
 .glass-theme .press-cover{width:100%;max-width:200px;margin:0;border:0;border-radius:8px;overflow:hidden;box-shadow:none}
@@ -272,7 +178,6 @@ html{scroll-padding-top:102px}
 .glass-theme .press-studio .photo-open{aspect-ratio:4/3;height:auto}
 .glass-theme .press-studio img{height:100%;width:100%;object-fit:cover}
 .glass-theme #page-about .journey-carousel-section{padding-top:48px!important;padding-bottom:32px!important}
-.glass-theme #page-about .journey-carousel-section h2{font-size:24px;line-height:1.65;margin:0}
 .glass-theme .journey-track{border:0;border-radius:10px;overflow:hidden}
 .glass-theme .journey-slide{border:0;box-shadow:none;border-radius:0}
 .glass-theme .journey-slide figcaption{padding:36px 17px 16px;background:linear-gradient(transparent,#1c0713cc)}
@@ -384,7 +289,7 @@ html{scroll-padding-top:102px}
 .glass-theme .welcome-enter:hover{background:#f6e6d0}
 @media(max-width:359px){
  .glass-theme .site-header{height:64px}.glass-theme .page>:is(.section,.page-intro,.svip-hero){padding-left:6%!important;padding-right:6%!important}
- .glass-theme .page-intro h1{font-size:31px}.glass-theme #page-about .personal-awards h2{font-size:22px}.glass-theme .press-feature{grid-template-columns:94px minmax(0,1fr);gap:16px}.glass-theme .press-copy h3{font-size:14px}.glass-theme .page .press-quote{font-size:10px}
+ .glass-theme .page-intro h1{font-size:31px}.glass-theme .press-feature{grid-template-columns:94px minmax(0,1fr);gap:16px}.glass-theme .press-copy h3{font-size:14px}.glass-theme .page .press-quote{font-size:10px}
  .glass-theme :is(.svip-benefits,.responsibility-grid,.organization){gap:24px 18px}.glass-theme :is(.svip-benefits,.responsibility-grid,.organization) h3{font-size:16px}
  .glass-theme .welcome-metrics .metric-value{font-size:37px}.glass-theme .welcome-metrics .metric:first-child .metric-value{font-size:29px}.glass-theme .welcome-metrics .metric-unit{font-size:10px}.glass-theme .page .welcome-metrics .metric p{font-size:8px}
 }
@@ -392,7 +297,6 @@ html{scroll-padding-top:102px}
  .glass-theme .site-header{height:80px}.glass-theme .main-nav{padding-left:max(6%,calc((100vw - 1120px)/2));padding-right:max(6%,calc((100vw - 1120px)/2))}
  .glass-theme .page>:is(.section,.page-intro,.svip-hero){padding:65px max(6%,calc((100vw - 1120px)/2))!important}
  .glass-theme .page>.page-intro{padding-top:58px!important;padding-bottom:42px!important}.glass-theme .page-intro h1{font-size:44px}.glass-theme .section-heading h2{font-size:32px}.glass-theme .section-heading{margin-bottom:34px}
- .glass-theme #page-about .personal-awards h2{font-size:32px}.glass-theme .forbes-honors{font-size:18px}.glass-theme .other-award{flex-basis:155px}.glass-theme .other-award>.award-photo{height:103px}.glass-theme .other-award h3{font-size:13px}
  .glass-theme .press-feature{grid-template-columns:minmax(140px,200px) minmax(0,1fr);gap:32px}.glass-theme .press-copy h3{font-size:22px}.glass-theme .page .press-quote{font-size:13px}.glass-theme .press-read{font-size:12px}
  .glass-theme .results-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:33px}.glass-theme .results-grid strong{font-size:40px}
  .glass-theme .path-grid,.glass-theme .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.glass-theme .path-grid>article:first-child{grid-column:span 2}
@@ -403,7 +307,6 @@ html{scroll-padding-top:102px}
 }
 @media(min-width:1050px){
  .glass-theme #media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:45px}.glass-theme #media>.section-heading{grid-column:1/-1;margin-bottom:0}.glass-theme #media>.press-feature{margin-top:0;grid-template-columns:140px minmax(0,1fr);gap:25px}.glass-theme #media .press-copy h3{font-size:19px}.glass-theme #media .press-quote{font-size:12px}
- .glass-theme .other-awards{overflow:visible;gap:25px}.glass-theme .other-award{flex:1 1 0}.glass-theme .other-award>.award-photo{height:auto;aspect-ratio:1.5}
  .glass-theme :is(.svip-benefits,.responsibility-grid,.organization){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
  .glass-theme .resource-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.glass-theme .resource-grid>article:first-child{grid-column:span 2}
  .glass-theme .letter-body p{font-size:14px}.glass-theme .svip-hero h2{font-size:37px}
@@ -483,7 +386,7 @@ html{scroll-padding-top:102px}
 .glass-theme .service-case .offer-content h3{font-size:18px;line-height:1.6;margin:6px 0 7px}
 .glass-theme .service-case .offer-program{font-size:12px;line-height:1.8;margin:0}
 .glass-theme .service-case .offer-detail{font-size:11px;line-height:1.8;padding-top:8px}
-.glass-theme .service-case .photo-expand{width:21px;height:21px;font-size:13px}
+
 .glass-theme .service-proof-more{margin-top:35px}
 .glass-theme .service-proof-more>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;list-style:none;cursor:pointer;color:#e3c29e;font-size:16px;padding:10px 0}
 .glass-theme .service-proof-more>summary::-webkit-details-marker{display:none}
@@ -493,7 +396,7 @@ html{scroll-padding-top:102px}
 .glass-theme .service-proof-grid figure{margin:0;aspect-ratio:.78;min-width:0;background:#e7dfd7;border-radius:5px;overflow:hidden}
 .glass-theme .service-proof-grid .photo-open{background:#e7dfd7}
 .glass-theme .service-proof-grid img{height:100%;width:100%;object-fit:contain}
-.glass-theme .service-proof-grid .photo-expand{width:17px;height:17px;font-size:11px;right:4px;bottom:4px}
+
 .glass-theme .service-feedback{margin-top:45px}
 .glass-theme .service-feedback>h3{font-size:23px;margin:0 0 24px;font-weight:600}
 .glass-theme .service-feedback-track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#85576a transparent;padding-bottom:15px}
@@ -585,8 +488,7 @@ html{scroll-padding-top:102px}
 .report-secondary{aspect-ratio:.705;align-self:center}
 .report-page .photo-open{display:block;width:100%;height:100%;background:#f6f3ed}
 .report-page img{display:block;height:100%;width:100%;object-fit:contain;object-position:center}
-.report-primary .photo-expand{width:26px;height:26px;right:8px;bottom:8px;font-size:16px}
-.report-secondary .photo-expand{width:18px;height:18px;right:4px;bottom:4px;font-size:11px}
+
 .glass-theme .offer-announcement{padding:0 0 34px;margin:0 0 25px;position:relative}
 .glass-theme .offer-announcement::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#eebfa166,transparent)}
 .glass-theme .offer-announcement h2{font-size:24px;line-height:1.85;font-weight:500;letter-spacing:-.3px;color:#f1dbcf;margin:0}
@@ -605,7 +507,7 @@ html{scroll-padding-top:102px}
 @media(prefers-reduced-motion:reduce){.admission-rate,[data-study-reveal],.growth-ability,.growth-lines path{transition:none!important;transform:none!important;opacity:1!important}.growth-system .growth-lines path{stroke-dashoffset:0!important}.growth-system .ability-orb{animation:none!important}}
 
 @media(max-width:699px){.report-compact{margin-bottom:40px}.report-compact>header{margin-bottom:18px}.glass-theme .report-volume h3{font-size:21px}.report-montage{max-width:430px}}
-@media(max-width:359px){.report-montage{gap:8px}.report-secondary .photo-expand{width:16px;height:16px;font-size:10px}}
+@media(max-width:359px){.report-montage{gap:8px}}
 
 body:has(.photo-dialog[open]) {overflow:hidden}
 .photo-dialog {
@@ -639,4 +541,73 @@ body:has(.photo-dialog[open]) {overflow:hidden}
   body.glass-theme.is-welcome .welcome-metrics .metric-unit {font-size:clamp(9px,2.7svh,14px)}
   body.glass-theme.is-welcome .page .welcome-metrics .metric p {margin-top:5px;font-size:clamp(9px,2.6svh,13px);line-height:1.5}
   body.glass-theme.is-welcome .welcome-enter {min-height:44px;padding:8px 14px;font-size:clamp(11px,3.5svh,15px)}
+}
+
+/* Shared title treatment for the awards, reporting and photo galleries. */
+body.glass-theme #page-about .about-highlight-heading {
+  display:block; position:relative; margin:0 0 clamp(16px,2.2vw,27px);
+}
+body.glass-theme #page-about .about-highlight-heading :is(h2,h3) {
+  display:inline-block; max-width:100%; margin:0; padding:clamp(8px,1.2vw,14px) clamp(12px,2.1vw,28px);
+  border-radius:9px 9px 0 0; background:var(--brand-red); color:var(--brand-cream);
+  font-size:clamp(21px,2.5vw,36px); font-weight:750; line-height:1.35; letter-spacing:-.025em;
+  text-wrap:balance;
+}
+body.glass-theme #page-about .about-highlight-heading :is(h2,h3)>span {display:inline-block; max-width:100%}
+body.glass-theme #page-about .about-highlight-heading::after {
+  content:""; position:absolute; inset:auto 0 0; height:2px; pointer-events:none;
+  background:linear-gradient(90deg,var(--brand-red),#ac2445 50%,#e45465 84%,#ffae86);
+  box-shadow:0 1px 8px #df3e6370,0 1px 2px #a22a3a55;
+}
+body.glass-theme #page-about #event-visits>.about-highlight-heading {container-type:inline-size}
+body.glass-theme #page-about .about-highlight-heading #event-title {
+  --event-heading-tail:clamp(24px,8cqi,92px);
+  --event-heading-padding:clamp(10px,2.1cqi,28px);
+  max-width:calc(100% - var(--event-heading-tail));
+  padding-inline:var(--event-heading-padding);
+  font-size:min(clamp(21px,2.5vw,36px),max(14px,calc((100cqi - var(--event-heading-tail) - 2 * var(--event-heading-padding)) / 15)));
+}
+body.glass-theme #page-about #event-title>span {display:block; white-space:nowrap}
+body.glass-theme #page-about #media>.about-highlight-heading {margin-bottom:0}
+@media(max-width:699px) {
+  body.glass-theme #page-about #media>.about-highlight-heading {margin-bottom:20px}
+}
+#recognition .forbes-honors {
+  display:flex; flex-wrap:wrap; gap:5px 18px; margin:0 0 clamp(12px,1.7vw,22px); padding:0;
+  list-style:none; font-size:clamp(12px,1.15vw,16px); font-weight:600; color:var(--brand-red);
+}
+#recognition .forbes-honors li {color:inherit}
+#recognition .forbes-honors li::before {content:"·"; margin-right:7px}
+#recognition .forbes-gallery {
+  display:grid; grid-template-columns:minmax(0,2.55fr) repeat(4,minmax(0,1fr));
+  align-items:center; gap:clamp(4px,1vw,15px);
+}
+#recognition .forbes-gallery .award-photo {aspect-ratio:4/5}
+#recognition .forbes-gallery .forbes-main {aspect-ratio:3/2}
+#recognition .award-photo {
+  margin:0; min-width:0; overflow:hidden; border-radius:clamp(5px,1.1vw,14px);
+  background:#eee8d7;
+}
+body.glass-theme #recognition .award-photo .photo-open {background:transparent}
+#recognition .award-photo .photo-open img {
+  display:block; width:100%; height:100%; object-fit:contain; object-position:center;
+}
+#recognition .other-awards {
+  display:grid; margin-top:clamp(22px,3.8vw,50px); border-top:1px solid #81021f30;
+}
+#recognition .other-award {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,48%);
+  align-items:center; gap:clamp(12px,3.6vw,52px); padding:clamp(17px,3vw,42px) 0;
+  border-bottom:1px solid #81021f30;
+}
+#recognition .other-award>.award-photo {aspect-ratio:3/2}
+#recognition .award-source {
+  display:block; color:var(--brand-red); font-size:clamp(11px,1.2vw,16px); line-height:1.55;
+}
+body.glass-theme #page-about .award-heading {
+  margin:clamp(6px,1vw,13px) 0 0;
+}
+body.glass-theme #page-about .award-heading h3 {
+  padding:clamp(7px,1vw,13px) clamp(8px,1.75vw,23px);
+  font-size:clamp(15px,2.15vw,31px); overflow-wrap:anywhere;
 }
