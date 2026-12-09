@@ -197,7 +197,7 @@
 
  body.glass-theme .welcome-screen{min-height:100svh;padding:36px 7% 38px}
  body.glass-theme .welcome-wall{height:min(82svh,780px);grid-auto-rows:minmax(180px,25svh)}
- body.glass-theme .welcome-content{max-width:700px;padding-top:clamp(280px,36svh,400px)}
+ body.glass-theme .welcome-content{max-width:700px;}
  body.glass-theme .welcome-copy .brush-title{max-width:550px}
  body.glass-theme .page .welcome-subtitle{font-size:21px;line-height:1.9}
  body.glass-theme .welcome-metrics{margin:28px 0;padding:24px 0}

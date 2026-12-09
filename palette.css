@@ -27,10 +27,6 @@ body.glass-theme :is(.university-list span,.empty){color:var(--brand-brown);back
 body.glass-theme :is(.photo-open,.other-award>.award-photo){background:var(--brand-cream)}
 body.glass-theme .photo-expand{background:#81021fd9;color:var(--brand-cream)}
 body.glass-theme .photo-open:focus-visible{outline-color:var(--brand-red)}
-body.glass-theme .photo-dialog{background:#492D22fa;color:var(--brand-cream)}
-body.glass-theme .photo-dialog::backdrop{background:#492D22e8}
-body.glass-theme :is(.photo-close,.photo-tools button){color:var(--brand-cream);background:var(--brand-red)}
-body.glass-theme .photo-dialog figcaption{color:var(--brand-cream)}
 body.glass-theme .welcome-screen{background:var(--brand-red)}
 body.glass-theme .welcome-wash{background:linear-gradient(180deg,#81021f00 0%,#81021f29 25%,#81021f9c 42%,#81021ff5 61%,#81021f 72%)}
 body.glass-theme .welcome-tile{background:var(--brand-brown)}

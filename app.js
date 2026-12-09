@@ -149,41 +149,30 @@ window.addEventListener('hashchange',()=>{if(!welcomeScene.hidden)animateWelcome
 reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches){cancelAnimationFrame(counterFrame);clearTimeout(counterTimer);finishCounters();}});
 animateWelcome();
 
-// Original award and magazine photographs can be inspected at full display size.
-const photoDialog=document.querySelector('#photo-dialog');
-const photoViewport=photoDialog.querySelector('.photo-viewport');
-const photoTools=photoDialog.querySelector('.photo-tools');
-const photoClose=photoDialog.querySelector('.photo-close');
-const photoFull=document.querySelector('#photo-full');
-const photoZoom=document.querySelector('#photo-zoom');
-let photoPages=[],photoPageIndex=0;
-function resetPhotoZoom(){photoDialog.classList.remove('is-zoomed');photoZoom.textContent='放大阅读';photoZoom.setAttribute('aria-pressed','false');photoViewport.scrollTo(0,0);}
-function showPhoto(button){
- const clickToClose=button.matches('.folder-page,.offer-wall-tile,.planning-photo,.academy-campus-photo');
- photoDialog.classList.toggle('report-preview',clickToClose);
- photoClose.hidden=clickToClose;
- photoFull.src=button.dataset.photo;photoFull.alt=button.dataset.caption;
- if(clickToClose){
-  photoFull.tabIndex=0;
-  photoFull.setAttribute('role','button');
-  photoFull.setAttribute('aria-label',button.dataset.caption+'，收起大图');
- }else{
-  photoFull.removeAttribute('tabindex');
-  photoFull.removeAttribute('role');
-  photoFull.removeAttribute('aria-label');
- }
- document.querySelector('#photo-caption').textContent=button.dataset.caption;resetPhotoZoom();
- photoTools.hidden=clickToClose||!button.dataset.reportGroup;
- photoDialog.querySelector('[data-photo-step="-1"]').disabled=photoPageIndex===0;
- photoDialog.querySelector('[data-photo-step="1"]').disabled=photoPageIndex===photoPages.length-1;
+const photoDialog=$('#photo-dialog');
+const photoFull=$('#photo-full');
+let photoSource=null,photoRequest=0;
+function showPhoto(src,alt,trigger){
+ const thumbnail=trigger.querySelector('img');
+ const preview=thumbnail?.naturalWidth?thumbnail.currentSrc:'';
+ const request=++photoRequest;
+ const full=new URL(src,document.baseURI).href;
+ photoSource=trigger;
+ photoFull.alt=alt;
+ photoFull.src=preview||full;
  if(!photoDialog.open)photoDialog.showModal();
- if(clickToClose)photoFull.focus();
- document.body.classList.add('photo-is-open');
+ if(preview&&preview!==full){
+  const image=new Image();
+  image.src=full;
+  image.decode().then(()=>{
+   if(photoDialog.open&&request===photoRequest)photoFull.src=full;
+  }).catch(()=>{ /* The loaded thumbnail remains available. */ });
+ }
 }
 document.addEventListener('click',event=>{
- const button=event.target.closest?.('[data-photo]');if(!button)return;
- photoPages=button.dataset.reportGroup?[...document.querySelectorAll('[data-report-group]')].filter(p=>p.dataset.reportGroup===button.dataset.reportGroup):[button];
- photoPageIndex=photoPages.indexOf(button);showPhoto(button);
+ const trigger=event.target.closest?.('[data-photo]');
+ if(!trigger)return;
+ showPhoto(trigger.dataset.photo,trigger.dataset.caption||trigger.querySelector('img')?.alt||'图片',trigger);
 });
 // Touch and trackpad scrolling stay native; a mouse can also drag the photo strip.
 document.querySelectorAll('.planning-photo-track').forEach(track=>{
@@ -234,25 +223,16 @@ reportFolders.forEach(folder=>folder.addEventListener('click',()=>{
   document.getElementById(item.getAttribute('aria-controls')).hidden=!active;
  }
 }));
-photoFull.addEventListener('click',()=>{
- if(photoDialog.classList.contains('report-preview'))photoDialog.close();
-});
-photoFull.addEventListener('keydown',event=>{
- if(photoDialog.classList.contains('report-preview')&&['Enter',' '].includes(event.key)){
-  event.preventDefault();
-  photoDialog.close();
- }
-});
-photoDialog.querySelectorAll('[data-photo-step]').forEach(button=>button.addEventListener('click',()=>{
- const next=photoPageIndex+Number(button.dataset.photoStep);if(next<0||next>=photoPages.length)return;photoPageIndex=next;showPhoto(photoPages[next]);
-}));
-photoZoom.addEventListener('click',()=>{const zoomed=photoDialog.classList.toggle('is-zoomed');photoZoom.textContent=zoomed?'适合屏幕':'放大阅读';photoZoom.setAttribute('aria-pressed',String(zoomed));photoViewport.scrollTo(0,0);});
-photoDialog.querySelector('.photo-close').addEventListener('click',()=>photoDialog.close());
-photoDialog.addEventListener('close',()=>{document.body.classList.remove('photo-is-open');document.querySelector('#photo-full').removeAttribute('src');resetPhotoZoom();});
+photoDialog.querySelector('button').addEventListener('click',()=>photoDialog.close());
 photoDialog.addEventListener('click',event=>{if(event.target===photoDialog)photoDialog.close();});
-photoDialog.addEventListener('keydown',event=>{if(photoTools.hidden)return;const step=event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0;if(step){event.preventDefault();const next=photoPageIndex+step;if(next>=0&&next<photoPages.length){photoPageIndex=next;showPhoto(photoPages[next]);}}});
+photoDialog.addEventListener('close',()=>{
+ if(photoDialog.open)return;
+ photoRequest++;
+ photoFull.removeAttribute('src');
+ photoSource?.focus({preventScroll:true});
+ photoSource=null;
+});
 window.addEventListener('hashchange',()=>{if(photoDialog.open)photoDialog.close();});
-
 
 // Swipe, keyboard and button navigation share the same native scroll position.
 const forbesFocus=document.querySelector('.forbes-gallery');

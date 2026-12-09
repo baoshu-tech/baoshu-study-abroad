@@ -303,3 +303,5 @@ body.glass-theme #page-career .career-opening h1 > span:last-child {display:bloc
     to {opacity:1;transform:none}
   }
 }
+
+.career-partner-featured .photo-open {height:auto}

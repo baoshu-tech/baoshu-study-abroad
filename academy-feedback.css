@@ -32,7 +32,7 @@
 #page-stories .voice-topic {font-size:11px;letter-spacing:2px;color:#d79973}
 #page-stories .voice-story blockquote {
   margin:18px 0 15px;padding:0;border:0;background:none;color:#f4e7df;
-  font-size:27px;font-weight:550;line-height:1.8;letter-spacing:.5px;
+  font-size:27px;font-weight:550;line-height:1.8;letter-spacing:.5px;white-space:pre-line;
 }
 .voice-accessible {
   position:absolute;width:1px;height:1px;padding:0;margin:-1px;
@@ -52,15 +52,11 @@
   background:radial-gradient(ellipse at 85% 10%,#b34e2126,transparent 75%),#ffffff03;
 }
 #page-stories .voice-photo {
-  display:block;position:relative;width:100%;padding:0;border:0;border-radius:11px;
-  background:none;overflow:hidden;touch-action:pan-y;
+  display:block;width:100%;padding:0;border:0;border-radius:0;
+  background:none;touch-action:pan-y;
 }
 #page-stories .voice-photo img {
   display:block;width:100%;max-width:none;height:auto;border-radius:0;object-fit:contain;user-select:none;
-}
-#page-stories .voice-photo-zoom {
-  position:absolute;bottom:15px;right:15px;padding:5px 13px;border:1px solid #ffffff1b;border-radius:30px;
-  background:#211c1be8;color:#efac89;font-size:12px;box-shadow:0 5px 20px #0002;
 }
 #page-stories .voice-toolbar {
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
@@ -97,36 +93,6 @@
   #page-stories .voice-photo.is-dragging {cursor:grabbing}
 }
 
-body:has(#voice-lightbox[open]) {overflow:hidden}
-#voice-lightbox {
-  width:min(94vw,1600px);max-width:100vw;height:94dvh;max-height:94dvh;margin:auto;padding:0;
-  overflow:hidden;border:1px solid #ffffff1a;border-radius:25px;
-  background:#151316;color:#eee4de;box-shadow:0 30px 100px #0009;
-}
-#voice-lightbox[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-#voice-lightbox::backdrop {background:#080709e6;backdrop-filter:blur(5px)}
-#voice-lightbox .voice-lightbox-toolbar {
-  display:flex;align-items:center;gap:8px;padding:13px 18px;
-  background:#211b1d;font-size:12px;line-height:1.5;
-}
-#voice-image-label {flex:1;min-width:0}
-#voice-lightbox .voice-lightbox-toolbar button {
-  padding:8px 12px;border:1px solid #f76d2438;border-radius:25px;
-  background:#3a241b;color:#f9b18a;white-space:nowrap;font-size:11px;
-}
-#voice-lightbox .voice-image-scroll {padding:18px;overflow:auto;touch-action:pan-y}
-#voice-lightbox .voice-image-scroll img {
-  display:block;width:auto;max-width:100%;height:auto;max-height:100%;margin:auto;border-radius:0;
-  object-fit:contain;cursor:zoom-out;
-}
-#voice-lightbox .voice-image-scroll.zoomed img {width:min(175vw,1800px);max-width:none;max-height:none}
-#voice-lightbox .voice-image-controls {
-  display:flex;align-items:center;justify-content:center;gap:20px;padding:10px;
-  background:#211d1e;color:#eee;font-size:12px;
-}
-#voice-lightbox .voice-image-controls button {
-  padding:8px 20px;border:1px solid #ffffff40;border-radius:20px;background:#332b28;color:#fff;
-}
 @media(max-width:1000px) {
   #page-stories .voices-stage {gap:22px}
   #page-stories .voice-story blockquote {font-size:24px}
@@ -148,21 +114,18 @@ body:has(#voice-lightbox[open]) {overflow:hidden}
   #page-stories .voice-eyebrow {font-size:8px;letter-spacing:1px}
   #page-stories .voices-heading h2 {font-size:clamp(19px,5.9vw,23px);line-height:1.65;margin-top:12px}
   #page-stories .voices-heading h2 br {display:initial}
-  #page-stories .voices-stage {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;min-height:0}
+  #page-stories .voices-stage {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center;min-height:0}
   #page-stories .voice-copy {padding:16px 0 0}
   #page-stories .voice-quote-mark {font-size:76px;top:-8px}
   #page-stories .voice-topic {letter-spacing:.5px}
   #page-stories .voice-story blockquote {font-size:16px;line-height:1.85;letter-spacing:0;margin:12px 0;overflow-wrap:anywhere}
-  #page-stories .voice-evidence {width:100%;padding:4px}
+  #page-stories .voice-evidence {width:100%;align-self:center;padding:4px}
   #page-stories .voice-toolbar {display:grid;grid-template-columns:minmax(0,1fr) auto;margin-top:10px;padding:2px}
   #page-stories .voice-toolbar small {font-size:8px}
   #page-stories .voice-toolbar>div {margin-left:auto}
   #page-stories .voice-toolbar button {width:30px;height:30px}
   #page-stories .voice-thumbs {margin-top:15px;gap:8px}
   #page-stories .voice-thumbs button {flex:0 0 66px;height:52px;min-width:0}
-  #voice-lightbox {width:100vw}
-  #voice-lightbox .voice-lightbox-toolbar {padding:13px 10px;font-size:10px}
-  #voice-lightbox .voice-image-scroll {padding:8px}
 }
 @media(min-width:390px) and (max-width:760px) {
   #page-stories .voice-toolbar small {white-space:nowrap}

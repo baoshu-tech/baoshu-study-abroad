@@ -254,9 +254,6 @@ body.glass-theme #page-study > .growth-system {padding-top:clamp(4px,1.6vw,22px)
 .folder-page {flex:none;width:24%;max-width:238px}
 .folder-page + .folder-page {margin-left:-4.5%}
 .folder-page:is(:hover,:focus-visible) {z-index:1}
-.photo-dialog.report-preview {padding:8px;backdrop-filter:none;-webkit-backdrop-filter:none}
-.photo-dialog.report-preview :is(.photo-close,.photo-tools,figcaption) {display:none}
-.photo-dialog.report-preview .photo-viewport img {cursor:zoom-out}
 
 body.glass-theme #page-study .offer-announcement {
   padding:clamp(22px,4vw,54px);border-radius:16px;

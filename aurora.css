@@ -162,11 +162,7 @@ body.glass-theme,body.glass-theme.is-welcome{background:#f3f0eb;color:#25242b}
 .glass-theme .full-teacher dt{color:#9b758a}
 .glass-theme .page:not(.welcome-screen) .full-teacher dd{color:#6d5869}
 
-/* The document viewer stays dark so the actual report remains easy to read. */
-.glass-theme .photo-dialog{background:#20202bf5;color:#f9f0e7}
-.glass-theme .photo-close,.glass-theme .photo-tools button{background:#514052e6;color:#fff2e6}
 .glass-theme .photo-expand{background:#302a36aa;color:#fff4e7;border-color:#fff4}
-.glass-theme .photo-dialog figcaption{color:#e4d8df}
 @media(max-width:359px){
  .report-compact{grid-template-columns:minmax(0,.83fr) minmax(0,1.28fr);gap:12px;padding:20px 13px}
  .glass-theme #page-study .report-volume h3{font-size:14px;line-height:1.6;margin-bottom:10px}
