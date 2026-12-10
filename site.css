@@ -597,40 +597,56 @@ body.glass-theme #recognition .award-photo .photo-open {background:transparent}
   display:block; width:100%; height:100%; object-fit:contain; object-position:center;
 }
 #recognition .other-awards {
-  display:grid;gap:clamp(14px,2.8vw,34px);margin-top:clamp(22px,3.8vw,50px);
+  display:grid;container-type:inline-size;
+  gap:clamp(9px,1.9vw,23px);margin-top:clamp(22px,3.8vw,50px);
 }
 #page-about #recognition .other-award {
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,48%);
-  overflow:hidden;border-radius:clamp(8px,1.5vw,18px);background:var(--brand-red);
+  --award-red-edge:23.5%;--award-copy-edge:39%;
+  --award-white:#fffdf8;
+  --award-fade-width:calc(76% - var(--award-red-edge));
+  position:relative;isolation:isolate;display:grid;grid-template-columns:var(--award-copy-edge) minmax(0,1fr);
+  min-block-size:calc(18cqi + clamp(6px,1.5vw,21.75px));
+  overflow:hidden;border-radius:clamp(8px,1.5vw,18px);
+  background:linear-gradient(90deg,
+    var(--brand-red) var(--award-red-edge),
+    color-mix(in srgb,var(--brand-red) 95%,var(--award-white)) calc(var(--award-red-edge) + var(--award-fade-width) * .2),
+    color-mix(in srgb,var(--brand-red) 79%,var(--award-white)) calc(var(--award-red-edge) + var(--award-fade-width) * .36),
+    color-mix(in srgb,var(--brand-red) 52%,var(--award-white)) calc(var(--award-red-edge) + var(--award-fade-width) * .52),
+    color-mix(in srgb,var(--brand-red) 25%,var(--award-white)) calc(var(--award-red-edge) + var(--award-fade-width) * .68),
+    color-mix(in srgb,var(--brand-red) 7%,var(--award-white)) calc(var(--award-red-edge) + var(--award-fade-width) * .84),
+    var(--award-white) 76%);
 }
 #recognition .other-award-copy {
   position:relative;z-index:1;pointer-events:none;
   display:flex;flex-direction:column;justify-content:center;gap:clamp(3px,.9vw,12px);
-  container-type:inline-size;padding:clamp(9px,2.8vw,40px);
-  color:var(--brand-cream);
+  container-type:inline-size;
+  padding:clamp(6px,1.35vw,20px) clamp(6px,1.2vw,16px) clamp(6px,1.35vw,20px) clamp(8px,2.15vw,32px);
+  color:var(--brand-cream);text-shadow:0 1px 5px #32000cc2;
 }
 #page-about #recognition .other-award>.award-photo {
-  aspect-ratio:16/9;min-height:100%;border-radius:0;background:transparent;
-  margin-inline-start:calc(-1 * clamp(16px,4vw,58px));
+  position:absolute;inset:0 0 0 var(--award-red-edge);border-radius:0;background:transparent;
 }
-#recognition .other-award>.award-photo img {
-  object-fit:cover;
-  mask-image:linear-gradient(90deg,transparent,#0001 12%,#0005 25%,#000b 40%,#000 57%);
+#recognition .other-award img.award-photo-subject {
+  position:relative;width:auto;max-width:100%;height:100%;margin-inline-start:auto;
+  mask-image:linear-gradient(90deg,transparent,#0001 5%,#0005 12%,#000b 19%,#000 28%);
 }
-#recognition .other-award>.award-photo--belt-road img {object-position:center 70%}
-#recognition .other-award .photo-open:focus-visible {z-index:2}
+#recognition .other-award .photo-open:focus-visible {outline:2px solid var(--brand-cream);outline-offset:-4px}
 #recognition .award-source {
-  color:inherit;opacity:.9;font-size:clamp(12px,1.55vw,21px);line-height:1.5;
+  color:inherit;opacity:.9;font-size:clamp(10px,1.55vw,20px);line-height:1.5;text-wrap:balance;
 }
 #recognition .award-heading {
-  --award-title-size:clamp(15px,2.55vw,36px);
-  margin:0;color:inherit;font-size:var(--award-title-size);
+  margin:0;color:inherit;
+  font-size:min(clamp(14px,2.4vw,34px),calc(100cqi / var(--award-title-units,13)));
   font-weight:750;line-height:1.35;letter-spacing:-.025em;text-wrap:balance;
 }
-#recognition .award-heading--expo {font-size:min(var(--award-title-size),7.65cqi)}
 #recognition .award-heading--expo>span {display:block;white-space:nowrap}
 @media (max-width:699px) {
-  #page-about #recognition .other-award {grid-template-columns:minmax(0,1fr) minmax(0,40%)}
-  #recognition .other-award-copy {padding-inline:clamp(8px,2vw,14px)}
-  #page-about #recognition .other-award>.award-photo {aspect-ratio:4/3}
+  #page-about #recognition .other-award {
+    --award-red-edge:27.5%;--award-copy-edge:46%;
+    min-block-size:calc(20cqi + clamp(8px,2vw,29px));
+  }
+  #recognition .other-award-copy {padding-inline:clamp(6px,1.75vw,12px) 4px}
+}
+@media (max-width:359px) {
+  #page-about #recognition .other-award {--award-copy-edge:48%}
 }
