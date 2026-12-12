@@ -1387,13 +1387,20 @@ function enterYoungOpening(){
  window.scrollTo({top:0,behavior:'instant'});youngEntranceHero.scrollTop=0;
  selectYoungPanel(0,{scroll:false});
  youngIntroActive=true;youngEntranceHero.dataset.youngPhase='intro';
- document.body.classList.add('young-intro');youngEntranceTrigger.hidden=false;sizeYoungOpening();
+ document.body.classList.add('young-intro');
+ youngEntranceTrigger.classList.add('is-waiting');youngEntranceTrigger.hidden=false;sizeYoungOpening();
  youngEntranceInert=[youngEntranceNavigation,...youngEntranceSections].filter(Boolean).map(section=>[section,section.inert]);
  youngEntranceInert.forEach(([section])=>section.inert=true);
  if(!reduceMotion.matches)youngEntranceCopy.forEach((element,index)=>{
   if(!element.animate)return;
   youngEntranceAnimations.push(element.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:760,delay:200+index*240,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'}));
  });
+ const run=youngOpeningRun;
+ if(youngEntranceAnimations.length){
+  Promise.all(youngEntranceAnimations.map(animation=>animation.finished)).then(()=>{
+   if(run===youngOpeningRun&&youngIntroActive)youngEntranceTrigger.classList.remove('is-waiting');
+  }).catch(()=>{});
+ }else youngEntranceTrigger.classList.remove('is-waiting');
  youngEntranceHero.querySelector('h1').focus({preventScroll:true});
 }
 youngEntranceHero.addEventListener('click',()=>{if(youngIntroActive)settleYoungOpening();});
@@ -1403,7 +1410,12 @@ window.addEventListener('pageshow',event=>{if(!youngEntranceScene.hidden){if(eve
 window.addEventListener('resize',sizeYoungOpening,{passive:true});
 document.addEventListener('keydown',event=>{if(youngIntroActive&&event.key==='Escape'){event.preventDefault();settleYoungOpening();}});
 reduceMotion.addEventListener('change',()=>{
- if(reduceMotion.matches){stopYoungEntranceAnimations();if(!youngIntroActive)releaseYoungSections();youngEntranceScene.classList.remove('young-motion-ready');youngEntranceScene.querySelectorAll('[data-young-reveal]').forEach(element=>element.classList.add('is-revealed'));}
+ if(!reduceMotion.matches)return;
+ stopYoungEntranceAnimations();
+ if(youngIntroActive)youngEntranceTrigger.classList.remove('is-waiting');
+ else releaseYoungSections();
+ youngEntranceScene.classList.remove('young-motion-ready');
+ youngEntranceScene.querySelectorAll('[data-young-reveal]').forEach(element=>element.classList.add('is-revealed'));
 });
 if('IntersectionObserver' in window&&!reduceMotion.matches){
  youngEntranceScene.classList.add('young-motion-ready');
